@@ -2,6 +2,8 @@
 
 A cheerful habit micro-coach. One tap = one habit. One mode = one transformation.
 
+🔗 **Live app:** [lucysee.github.io/BodyResetWithMe](https://lucysee.github.io/BodyResetWithMe)
+
 ## What it does
 
 Shows you **one slim tip a day** plus optional transformation programs:
