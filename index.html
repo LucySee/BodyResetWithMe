@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>BodyResetWithMe — your daily glow-up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Fraunces:ital,wght@0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fff5e6; --bg-2: #ffe8c8; --card: #fff;
+  --ink: #2a1f3d; --ink-soft: #5a4f70; --ink-muted: #8a7fa0;
+  --pink: #ff6b9d; --pink-light: #ffd0e0;
+  --orange: #ff8c42; --orange-light: #ffd4b3;
+  --yellow: #ffd23f; --yellow-light: #fff0a8;
+  --mint: #4ecdc4; --mint-light: #c4f0eb;
+  --purple: #9b6bff; --purple-light: #e0d0ff;
+  --green: #6dd66d; --green-light: #c9f0c9;
+  --blue: #5cb8ff; --blue-light: #c8e6ff;
+  --shadow: 0 4px 0 rgba(42,31,61,.12);
+  --shadow-lg: 0 6px 0 rgba(42,31,61,.15);
+  --font: 'Nunito', system-ui, sans-serif;
+  --font-d: 'Fraunces', Georgia, serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.4; font-weight: 600; -webkit-font-smoothing: antialiased; overscroll-behavior: none; }
+body {
+  min-height: 100vh; display: flex; justify-content: center;
+  background: radial-gradient(circle at 0% 0%, var(--pink-light) 0%, transparent 40%),
+              radial-gradient(circle at 100% 0%, var(--yellow-light) 0%, transparent 40%),
+              radial-gradient(circle at 50% 100%, var(--mint-light) 0%, transparent 50%), var(--bg);
+  background-attachment: fixed;
+}
+.app { width: 100%; max-width: 440px; min-height: 100vh; position: relative; padding-bottom: 110px; overflow-x: hidden; }
+
+.header { padding: 20px 20px 8px; display: flex; justify-content: space-between; align-items: center; }
+.greeting { font-family: var(--font-d); font-weight: 800; font-size: 28px; line-height: 1; letter-spacing: -0.02em; }
+.brand { font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--purple); margin-bottom: 4px; display: inline-block; background: var(--purple-light); padding: 3px 10px; border-radius: 100px; }
+.greeting .wave { display: inline-block; animation: wave 2.4s ease-in-out infinite; transform-origin: 70% 70%; }
+@keyframes wave { 0%,60%,100%{transform:rotate(0)} 10%,30%{transform:rotate(20deg)} 20%{transform:rotate(-10deg)} }
+.greeting .date { font-size: 13px; font-weight: 700; color: var(--ink-muted); margin-top: 2px; }
+.header-right { display: flex; gap: 8px; align-items: center; }
+.streak-pill { background: var(--ink); color: #fff; border-radius: 100px; padding: 9px 14px 9px 10px; display: flex; align-items: center; gap: 5px; font-weight: 800; font-size: 14px; box-shadow: var(--shadow); transform: rotate(-2deg); }
+.streak-pill .fire { font-size: 16px; filter: drop-shadow(0 0 6px rgba(255,140,66,.6)); }
+.btn-icon { width: 44px; height: 44px; background: #fff; border: none; border-radius: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--ink); box-shadow: 0 4px 0 rgba(0,0,0,.15); }
+.btn-icon:active { transform: scale(0.94); }
+.btn-icon svg { width: 20px; height: 20px; stroke-width: 2; }
+
+.page { display: none; padding: 12px 20px 0; animation: pop .3s cubic-bezier(.34,1.56,.64,1); }
+.page.active { display: block; }
+@keyframes pop { from{opacity:0;transform:scale(.96) translateY(10px)} to{opacity:1;transform:scale(1) translateY(0)} }
+
+/* TIP CARD */
+.tip-card { background: linear-gradient(160deg, var(--purple) 0%, var(--pink) 100%); color: #fff; border-radius: 28px; padding: 22px; margin-bottom: 22px; position: relative; box-shadow: var(--shadow-lg), 0 8px 24px -8px rgba(155,107,255,.4); overflow: hidden; }
+.tip-card::before { content:''; position: absolute; top: -40px; right: -40px; width: 140px; height: 140px; background: var(--yellow); border-radius: 50%; opacity: .25; }
+.tip-card::after { content:''; position: absolute; bottom: -50px; left: -30px; width: 120px; height: 120px; background: var(--mint); border-radius: 50%; opacity: .2; }
+.tip-eyebrow { background: rgba(255,255,255,.25); padding: 6px 12px; border-radius: 100px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; display: inline-flex; align-items: center; gap: 6px; position: relative; z-index: 1; }
+.tip-headline { font-family: var(--font-d); font-weight: 900; font-size: 28px; line-height: 1.05; letter-spacing: -0.02em; margin: 14px 0 12px; position: relative; z-index: 1; }
+.tip-headline em { font-style: italic; background: var(--yellow); color: var(--ink); padding: 0 10px; border-radius: 8px; display: inline-block; transform: rotate(-1deg); }
+.tip-body { font-size: 15px; line-height: 1.5; opacity: .95; margin-bottom: 18px; position: relative; z-index: 1; }
+.tip-meta { display: flex; gap: 8px; margin-bottom: 18px; position: relative; z-index: 1; }
+.tip-pill { flex: 1; background: rgba(255,255,255,.2); border-radius: 16px; padding: 10px; text-align: center; }
+.tip-pill .label { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; opacity: .8; margin-bottom: 2px; }
+.tip-pill .val { font-size: 13px; font-weight: 800; line-height: 1.2; }
+.tip-actions { display: flex; gap: 10px; position: relative; z-index: 1; }
+
+.btn-primary { flex: 1; background: var(--ink); color: #fff; border: none; padding: 16px; border-radius: 18px; font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 0 rgba(0,0,0,.25); }
+.btn-primary:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0,0,0,.25); }
+.btn-primary.done { background: var(--green); color: var(--ink); }
+.btn-shuffle { width: 56px; height: 56px; background: #fff; border: none; border-radius: 18px; cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,.15); display: flex; align-items: center; justify-content: center; }
+.btn-shuffle:active { transform: rotate(180deg); }
+.btn-shuffle svg { width: 22px; height: 22px; stroke-width: 2.5; }
+
+/* SECTION HEADERS */
+.section-h { margin: 24px 0 14px; display: flex; align-items: center; justify-content: space-between; }
+.section-h .title { font-family: var(--font-d); font-weight: 800; font-size: 22px; letter-spacing: -.015em; display: flex; align-items: center; gap: 8px; }
+.section-h .num { background: var(--ink); color: #fff; padding: 5px 11px; border-radius: 100px; font-size: 12px; font-weight: 800; }
+
+/* GOAL CARDS */
+.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.stat { border-radius: 22px; padding: 16px; cursor: pointer; box-shadow: var(--shadow); position: relative; }
+.stat:active { transform: scale(.97); }
+.stat[data-key="water"] { background: var(--blue-light); }
+.stat[data-key="steps"] { background: var(--orange-light); }
+.stat[data-key="workout"] { background: var(--purple-light); }
+.stat[data-key="eating"] { background: var(--green-light); }
+.stat.done { background: var(--ink); color: #fff; }
+.stat.done .stat-label, .stat.done .stat-val { color: #fff; }
+.stat.done .stat-unit { color: rgba(255,255,255,.7); }
+.stat-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+.stat-icon { width: 44px; height: 44px; border-radius: 14px; background: rgba(255,255,255,.6); display: flex; align-items: center; justify-content: center; font-size: 22px; }
+.stat.done .stat-icon { background: rgba(255,255,255,.15); }
+.check { width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,.5); border: 2.5px solid #fff; display: flex; align-items: center; justify-content: center; }
+.stat.done .check { background: var(--green); border-color: var(--green); animation: pop-c .4s cubic-bezier(.34,1.56,.64,1); }
+@keyframes pop-c { 0%{transform:scale(0)} 60%{transform:scale(1.3)} 100%{transform:scale(1)} }
+.stat.done .check::after { content: ''; width: 6px; height: 11px; border-right: 3px solid #fff; border-bottom: 3px solid #fff; transform: rotate(45deg) translateY(-1px); }
+.stat-label { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-soft); margin-bottom: 2px; }
+.stat-val { font-family: var(--font-d); font-weight: 800; font-size: 24px; line-height: 1; }
+.stat-unit { font-size: 13px; font-weight: 700; color: var(--ink-soft); margin-left: 3px; }
+
+/* PROGRAM CARDS */
+.program-intro { background: #fff; border-radius: 22px; padding: 18px; margin-bottom: 14px; box-shadow: var(--shadow); text-align: center; }
+.pi-emoji { font-size: 36px; margin-bottom: 4px; }
+.pi-title { font-family: var(--font-d); font-weight: 800; font-size: 22px; line-height: 1.1; margin-bottom: 4px; }
+.pi-text { font-size: 14px; color: var(--ink-soft); }
+.program-card { border-radius: 26px; padding: 20px; margin-bottom: 12px; cursor: pointer; box-shadow: var(--shadow-lg); position: relative; overflow: hidden; border: 4px solid transparent; }
+.program-card:active { transform: scale(.98); }
+.program-card[data-mode="reset"] { background: linear-gradient(135deg, var(--mint-light), var(--blue-light)); }
+.program-card[data-mode="fatloss"] { background: linear-gradient(135deg, var(--orange-light), var(--pink-light)); }
+.program-card[data-mode="hawker"] { background: linear-gradient(135deg, var(--yellow-light), var(--orange-light)); }
+.program-card[data-mode="lazy"] { background: linear-gradient(135deg, var(--purple-light), var(--mint-light)); }
+.program-card[data-mode="maintain"] { background: linear-gradient(135deg, var(--yellow-light), var(--green-light)); }
+.program-card.active { border-color: var(--ink); }
+.pcard-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.pcard-emoji { width: 60px; height: 60px; background: #fff; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 32px; box-shadow: var(--shadow); }
+.pcard-tag { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); background: rgba(255,255,255,.6); padding: 4px 10px; border-radius: 100px; display: inline-block; margin-bottom: 4px; }
+.pcard-title { font-family: var(--font-d); font-weight: 800; font-size: 22px; line-height: 1.1; letter-spacing: -.015em; }
+.pcard-desc { font-size: 14px; color: var(--ink-soft); line-height: 1.4; margin-bottom: 14px; }
+.pcard-foot { display: flex; justify-content: space-between; align-items: center; }
+.pcard-bar { display: flex; gap: 4px; flex: 1; margin-right: 12px; }
+.pcard-bar .seg { flex: 1; height: 6px; border-radius: 3px; background: rgba(42,31,61,.12); }
+.pcard-bar .seg.fill { background: var(--ink); }
+.pcard-status { font-size: 12px; font-weight: 800; background: rgba(255,255,255,.7); padding: 4px 10px; border-radius: 100px; }
+.program-card.active .pcard-status { background: var(--ink); color: #fff; }
+
+/* TODAY (active program) */
+.prog-hero { background: linear-gradient(135deg, var(--orange), var(--pink)); color: #fff; border-radius: 28px; padding: 22px; margin-bottom: 20px; position: relative; overflow: hidden; box-shadow: var(--shadow-lg); }
+.prog-hero::before { content:''; position: absolute; top:-40px; right:-40px; width: 150px; height: 150px; background: var(--yellow); border-radius: 50%; opacity: .3; }
+.ph-tag { background: rgba(255,255,255,.25); padding: 6px 12px; border-radius: 100px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; display: inline-block; position: relative; z-index: 1; }
+.ph-day { font-family: var(--font-d); font-weight: 900; font-size: 60px; line-height: .95; letter-spacing: -.04em; margin: 6px 0 4px; position: relative; z-index: 1; }
+.ph-day .small { font-size: 22px; font-weight: 700; opacity: .7; margin-left: 4px; }
+.ph-quote { font-size: 15px; font-weight: 700; position: relative; z-index: 1; }
+
+.ex-list { display: flex; flex-direction: column; gap: 10px; }
+.ex-item { background: #fff; border-radius: 18px; padding: 14px 16px; display: flex; align-items: center; gap: 14px; cursor: pointer; box-shadow: var(--shadow); }
+.ex-item:active { transform: scale(.98); }
+.ex-item.done { background: var(--green-light); }
+.ex-num { width: 38px; height: 38px; border-radius: 50%; background: var(--purple-light); color: var(--purple); font-weight: 900; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+.ex-item.done .ex-num { background: var(--green); color: #fff; }
+.ex-info { flex: 1; }
+.ex-name { font-family: var(--font-d); font-weight: 800; font-size: 17px; }
+.ex-spec { font-size: 13px; color: var(--ink-soft); font-weight: 700; }
+.ex-check { width: 28px; height: 28px; border-radius: 50%; background: var(--bg-2); display: flex; align-items: center; justify-content: center; }
+.ex-item.done .ex-check { background: var(--green); }
+.ex-item.done .ex-check::after { content: ''; width: 6px; height: 11px; border-right: 3px solid #fff; border-bottom: 3px solid #fff; transform: rotate(45deg) translateY(-1px); }
+
+.meal-card { background: #fff; border-radius: 20px; padding: 16px; margin-bottom: 10px; display: flex; gap: 14px; align-items: flex-start; box-shadow: var(--shadow); }
+.meal-icon { width: 52px; height: 52px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 26px; }
+.meal-card[data-meal="breakfast"] .meal-icon { background: var(--yellow-light); }
+.meal-card[data-meal="lunch"] .meal-icon { background: var(--orange-light); }
+.meal-card[data-meal="dinner"] .meal-icon { background: var(--purple-light); }
+.meal-content { flex: 1; }
+.meal-time { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-muted); margin-bottom: 2px; }
+.meal-name { font-family: var(--font-d); font-weight: 800; font-size: 18px; line-height: 1.15; margin-bottom: 4px; }
+.meal-detail { font-size: 13.5px; color: var(--ink-soft); line-height: 1.4; }
+
+/* PROGRESS */
+.progress-hero { background: linear-gradient(135deg, var(--purple), var(--pink)); color: #fff; border-radius: 28px; padding: 24px; margin-bottom: 20px; position: relative; overflow: hidden; text-align: center; box-shadow: var(--shadow-lg); }
+.progress-hero::before { content:''; position: absolute; top:-40px; left:-40px; width: 130px; height: 130px; background: var(--yellow); border-radius: 50%; opacity: .3; }
+.progress-hero::after { content:''; position: absolute; bottom:-50px; right:-40px; width: 150px; height: 150px; background: var(--mint); border-radius: 50%; opacity: .3; }
+.ph-fire { font-size: 44px; margin-bottom: 4px; display: inline-block; animation: bounce 2s ease-in-out infinite; }
+@keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+.ph-num { font-family: var(--font-d); font-weight: 900; font-size: 76px; line-height: .95; letter-spacing: -.04em; position: relative; }
+.ph-label { font-size: 16px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; opacity: .9; position: relative; }
+.ph-sub { font-size: 14px; opacity: .85; margin-top: 6px; font-weight: 700; position: relative; }
+.ph-bar { margin-top: 16px; display: flex; gap: 4px; position: relative; }
+.ph-bar .pseg { flex: 1; height: 8px; border-radius: 4px; background: rgba(255,255,255,.25); }
+.ph-bar .pseg.fill { background: var(--yellow); }
+
+.log-cta { width: 100%; background: var(--ink); color: #fff; border: none; padding: 18px; border-radius: 22px; font-family: inherit; font-size: 16px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: var(--shadow); margin-bottom: 20px; }
+.log-cta:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(42,31,61,.12); }
+.log-cta .plus { width: 26px; height: 26px; background: var(--yellow); color: var(--ink); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 900; }
+
+.body-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+.body-stat { border-radius: 22px; padding: 16px; box-shadow: var(--shadow); cursor: pointer; position: relative; }
+.body-stat:active { transform: scale(.97); }
+.body-stat[data-color="pink"] { background: var(--pink-light); }
+.body-stat[data-color="orange"] { background: var(--orange-light); }
+.body-stat[data-color="mint"] { background: var(--mint-light); }
+.body-stat[data-color="yellow"] { background: var(--yellow-light); }
+.bs-edit-hint { position: absolute; top: 12px; right: 12px; width: 24px; height: 24px; border-radius: 50%; background: rgba(255,255,255,.7); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 900; }
+.bs-emoji { font-size: 22px; margin-bottom: 4px; }
+.bs-label { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-soft); }
+.bs-val { font-family: var(--font-d); font-weight: 900; font-size: 30px; line-height: 1; margin: 4px 0; letter-spacing: -.02em; }
+.bs-val.empty { color: var(--ink-muted); font-size: 24px; font-style: italic; }
+.bs-unit { font-size: 14px; font-weight: 700; color: var(--ink-soft); }
+.bs-trend { font-size: 12px; font-weight: 800; color: var(--green); background: rgba(255,255,255,.6); padding: 3px 8px; border-radius: 100px; display: inline-block; }
+.bs-trend.up { color: var(--orange); }
+.bs-trend.flat { color: var(--ink-muted); }
+.bs-trend.empty { color: var(--ink-muted); font-style: italic; }
+
+.mini-chart { background: #fff; border-radius: 22px; padding: 18px 16px 14px; box-shadow: var(--shadow); margin-bottom: 12px; }
+.mc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.mc-title { font-family: var(--font-d); font-weight: 800; font-size: 16px; }
+.mc-meta { font-size: 12px; font-weight: 800; color: var(--ink-muted); }
+.mc-chart { height: 70px; display: flex; align-items: flex-end; gap: 6px; padding: 0 4px; }
+.mc-bar { flex: 1; background: var(--purple-light); border-radius: 6px 6px 2px 2px; min-height: 8px; transition: height .4s cubic-bezier(.34,1.56,.64,1); }
+.mc-bar.has-data { background: var(--purple); }
+.mc-bar.latest { background: var(--pink); }
+.mc-empty { height: 70px; display: flex; align-items: center; justify-content: center; color: var(--ink-muted); font-size: 13px; font-weight: 700; background: var(--bg); border-radius: 14px; border: 2px dashed var(--bg-2); }
+
+.history-list { background: #fff; border-radius: 22px; padding: 8px; box-shadow: var(--shadow); }
+.history-empty { background: #fff; border-radius: 22px; padding: 28px 20px; box-shadow: var(--shadow); text-align: center; }
+.he-emoji { font-size: 36px; margin-bottom: 6px; }
+.he-text { color: var(--ink-soft); font-weight: 700; font-size: 14px; }
+.history-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-radius: 14px; }
+.history-row:not(:last-child) { border-bottom: 1px solid var(--bg); }
+.history-row:active { background: var(--bg); }
+.hr-date { font-weight: 800; font-size: 14px; }
+.hr-date .day { font-size: 11px; color: var(--ink-muted); font-weight: 700; margin-left: 4px; }
+.hr-vals { display: flex; gap: 14px; align-items: center; }
+.hr-val { font-family: var(--font-d); font-weight: 800; font-size: 16px; }
+.hr-val .hr-unit { font-size: 11px; font-weight: 700; color: var(--ink-muted); }
+.hr-val.empty { color: var(--ink-muted); font-style: italic; font-size: 14px; font-weight: 700; }
+.hr-del { background: none; border: none; color: #ff5c5c; font-size: 18px; cursor: pointer; padding: 4px 8px; opacity: .5; }
+.hr-del:active { opacity: 1; }
+
+.week-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 16px; }
+.week-cell { aspect-ratio: 1; border-radius: 14px; background: #fff; display: flex; align-items: center; justify-content: center; flex-direction: column; box-shadow: var(--shadow); }
+.wd { font-size: 10px; color: var(--ink-muted); font-weight: 800; }
+.wn { font-family: var(--font-d); font-size: 16px; font-weight: 800; }
+.week-cell.done { background: var(--green); }
+.week-cell.done .wd, .week-cell.done .wn { color: #fff; }
+.week-cell.today { background: var(--yellow); }
+
+/* SETTINGS */
+.settings-section { background: #fff; border-radius: 20px; padding: 4px; box-shadow: var(--shadow); margin-bottom: 16px; }
+.settings-row { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 16px; cursor: pointer; }
+.settings-row:not(:last-child) { border-bottom: 1px solid var(--bg); }
+.settings-row:active { background: var(--bg); }
+.sr-icon { width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+.sr-info { flex: 1; }
+.sr-title { font-family: var(--font-d); font-weight: 800; font-size: 15px; }
+.sr-sub { font-size: 12px; font-weight: 700; color: var(--ink-muted); margin-top: 2px; }
+.sr-chev { color: var(--ink-muted); font-weight: 800; }
+.sr-soon { color: var(--ink-muted); font-size: 11px; font-weight: 800; background: var(--bg); padding: 4px 10px; border-radius: 100px; }
+.settings-header { font-family: var(--font-d); font-weight: 800; font-size: 14px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: .08em; margin: 18px 6px 8px; }
+
+/* NAV */
+.nav { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); width: calc(100% - 24px); max-width: 416px; background: var(--ink); border-radius: 28px; padding: 8px; display: flex; justify-content: space-around; z-index: 100; box-shadow: 0 8px 24px -8px rgba(42,31,61,.5); }
+.nav-btn { background: none; border: none; color: rgba(255,255,255,.5); padding: 10px 14px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; font-family: inherit; font-size: 11px; font-weight: 800; border-radius: 20px; flex: 1; transition: all .25s; }
+.nav-btn svg { width: 22px; height: 22px; stroke-width: 2.2; }
+.nav-btn.active { background: #fff; color: var(--ink); }
+
+/* TOAST */
+.toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(20px) scale(.9); background: var(--ink); color: #fff; padding: 14px 22px; border-radius: 100px; font-size: 15px; font-weight: 800; opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s cubic-bezier(.34,1.56,.64,1); z-index: 200; box-shadow: 0 10px 30px -10px rgba(0,0,0,.4); }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+
+/* EMPTY STATE */
+.empty-state { background: #fff; border-radius: 28px; padding: 36px 24px; text-align: center; box-shadow: var(--shadow); margin-top: 12px; }
+.es-icon { font-size: 56px; margin-bottom: 10px; display: inline-block; animation: bounce 2s ease-in-out infinite; }
+.es-title { font-family: var(--font-d); font-weight: 800; font-size: 24px; margin-bottom: 6px; }
+.es-text { font-size: 14.5px; color: var(--ink-soft); line-height: 1.5; }
+
+/* MODAL */
+.modal-bg { position: fixed; inset: 0; background: rgba(42,31,61,.5); z-index: 300; display: none; align-items: flex-end; justify-content: center; }
+.modal-bg.show { display: flex; }
+.modal { background: var(--bg); width: 100%; max-width: 440px; border-radius: 32px 32px 0 0; padding: 24px 22px; box-shadow: 0 -10px 40px -10px rgba(0,0,0,.3); animation: slideUp .3s cubic-bezier(.34,1.56,.64,1); max-height: 90vh; overflow-y: auto; }
+@keyframes slideUp { from{transform:translateY(100%)} to{transform:translateY(0)} }
+.modal-handle { width: 40px; height: 4px; background: var(--ink-muted); border-radius: 2px; margin: -8px auto 16px; opacity: .3; }
+.modal-title { font-family: var(--font-d); font-weight: 800; font-size: 24px; margin-bottom: 4px; }
+.modal-sub { font-size: 14px; color: var(--ink-soft); font-weight: 700; margin-bottom: 20px; }
+
+.field-group { background: #fff; border-radius: 20px; padding: 16px; margin-bottom: 12px; box-shadow: var(--shadow); }
+.fg-label { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); margin-bottom: 10px; }
+.fg-input-row { display: flex; align-items: baseline; gap: 10px; }
+.field-group input { flex: 1; background: var(--bg); border: 3px solid transparent; border-radius: 14px; padding: 14px 16px; font-family: var(--font-d); font-weight: 800; font-size: 28px; color: var(--ink); width: 100%; -webkit-appearance: none; appearance: none; }
+.field-group input:focus { outline: none; border-color: var(--purple); background: #fff; }
+.fg-unit { font-family: var(--font-d); font-weight: 800; font-size: 22px; color: var(--ink-soft); }
+
+.mood-row { display: flex; gap: 8px; }
+.mood-btn { flex: 1; background: var(--bg); border: 3px solid transparent; border-radius: 16px; padding: 14px 4px; font-size: 26px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.mood-label { font-family: var(--font); font-size: 10px; font-weight: 800; color: var(--ink-soft); text-transform: uppercase; }
+.mood-btn.active { background: var(--yellow); border-color: var(--ink); transform: scale(1.05); }
+
+.modal-actions { display: flex; gap: 10px; margin-top: 12px; }
+.btn-cancel { padding: 16px 24px; background: #fff; color: var(--ink); border: none; border-radius: 18px; font-family: inherit; font-weight: 800; font-size: 15px; cursor: pointer; box-shadow: var(--shadow); }
+.btn-cancel:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(42,31,61,.12); }
+.btn-save { flex: 1; padding: 16px; background: var(--ink); color: #fff; border: none; border-radius: 18px; font-family: inherit; font-weight: 800; font-size: 15px; cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,.25); display: flex; align-items: center; justify-content: center; gap: 6px; }
+.btn-save:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0,0,0,.25); }
+
+/* CONFIRM PROGRAM MODAL */
+.confirm-hero { border-radius: 22px; padding: 22px 20px; text-align: center; margin-bottom: 18px; }
+.confirm-hero[data-mode="reset"] { background: linear-gradient(135deg, var(--mint-light), var(--blue-light)); }
+.confirm-hero[data-mode="fatloss"] { background: linear-gradient(135deg, var(--orange-light), var(--pink-light)); }
+.confirm-hero[data-mode="hawker"] { background: linear-gradient(135deg, var(--yellow-light), var(--orange-light)); }
+.confirm-hero[data-mode="lazy"] { background: linear-gradient(135deg, var(--purple-light), var(--mint-light)); }
+.confirm-hero[data-mode="maintain"] { background: linear-gradient(135deg, var(--yellow-light), var(--green-light)); }
+.ch-emoji { font-size: 50px; margin-bottom: 4px; display: inline-block; animation: bounce 2s ease-in-out infinite; }
+.ch-tag { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); background: rgba(255,255,255,.7); padding: 4px 10px; border-radius: 100px; display: inline-block; margin-bottom: 6px; }
+.ch-title { font-family: var(--font-d); font-weight: 800; font-size: 26px; line-height: 1.05; letter-spacing: -.015em; margin-bottom: 6px; }
+.ch-quote { font-size: 14px; color: var(--ink-soft); font-weight: 700; line-height: 1.4; }
+.confirm-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
+.confirm-stat { background: #fff; border-radius: 16px; padding: 12px; box-shadow: var(--shadow); display: flex; align-items: center; gap: 10px; }
+.cs-icon { width: 36px; height: 36px; border-radius: 12px; background: var(--bg); display: flex; align-items: center; justify-content: center; font-size: 18px; }
+.cs-info { flex: 1; }
+.cs-label { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-muted); line-height: 1; margin-bottom: 2px; }
+.cs-val { font-family: var(--font-d); font-weight: 800; font-size: 16px; line-height: 1.1; }
+.confirm-list { background: #fff; border-radius: 18px; padding: 14px 16px; box-shadow: var(--shadow); margin-bottom: 14px; }
+.cl-title { font-family: var(--font-d); font-weight: 800; font-size: 15px; margin-bottom: 8px; }
+.confirm-list ul { list-style: none; }
+.confirm-list li { font-size: 14px; font-weight: 700; color: var(--ink-soft); line-height: 1.5; padding: 4px 0 4px 24px; position: relative; }
+.confirm-list li::before { content: '✓'; position: absolute; left: 0; top: 4px; width: 18px; height: 18px; background: var(--green); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 900; }
+.confirm-list.avoid li::before { content: '✕'; background: #ff5c5c; }
+.confirm-warning { background: var(--yellow-light); border-radius: 14px; padding: 12px 14px; margin-bottom: 16px; font-size: 13px; font-weight: 700; color: var(--ink-soft); display: flex; gap: 8px; align-items: flex-start; line-height: 1.4; }
+.btn-start { flex: 1; padding: 16px; color: #fff; border: none; border-radius: 18px; font-family: inherit; font-weight: 800; font-size: 16px; cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,.25); display: flex; align-items: center; justify-content: center; gap: 6px; }
+.btn-start[data-mode="reset"] { background: var(--mint); color: var(--ink); }
+.btn-start[data-mode="fatloss"] { background: var(--pink); }
+.btn-start[data-mode="hawker"] { background: var(--orange); }
+.btn-start[data-mode="lazy"] { background: var(--purple); }
+.btn-start[data-mode="maintain"] { background: var(--green); color: var(--ink); }
+.btn-start:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0,0,0,.25); }
+
+/* Reroll + Full plan buttons */
+.reroll-btn, .plan-btn { background: var(--ink); color: #fff; border: none; padding: 8px 14px; border-radius: 100px; font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; box-shadow: var(--shadow); display: inline-flex; align-items: center; gap: 4px; }
+.reroll-btn:active, .plan-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 rgba(42,31,61,.12); }
+.plan-btn { background: var(--purple); }
+
+/* FULL PLAN MODAL */
+.plan-tabs { display: flex; gap: 6px; margin-bottom: 14px; background: #fff; padding: 5px; border-radius: 16px; box-shadow: var(--shadow); }
+.plan-tab { flex: 1; background: none; border: none; padding: 10px; border-radius: 12px; font-family: inherit; font-weight: 800; font-size: 13px; color: var(--ink-muted); cursor: pointer; transition: all .2s; }
+.plan-tab.active { background: var(--ink); color: #fff; }
+.day-card { background: #fff; border-radius: 18px; padding: 14px; margin-bottom: 10px; box-shadow: var(--shadow); }
+.day-card .dc-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--bg); }
+.day-card .dc-num { font-family: var(--font-d); font-weight: 900; font-size: 18px; }
+.day-card .dc-num .dc-day-label { color: var(--ink-muted); font-size: 12px; font-weight: 800; margin-left: 6px; text-transform: uppercase; letter-spacing: .04em; }
+.day-card .dc-current { background: var(--yellow); color: var(--ink); padding: 3px 10px; border-radius: 100px; font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: .04em; }
+.day-meals { display: flex; flex-direction: column; gap: 8px; }
+.day-meal { display: flex; gap: 10px; padding: 8px; border-radius: 12px; background: var(--bg); }
+.dm-icon { width: 36px; height: 36px; border-radius: 10px; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.dm-info { flex: 1; min-width: 0; }
+.dm-time { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-muted); }
+.dm-name { font-family: var(--font-d); font-weight: 800; font-size: 14px; line-height: 1.2; margin: 1px 0; }
+.dm-detail { font-size: 12px; color: var(--ink-soft); line-height: 1.35; font-weight: 600; }
+
+.grocery-list { background: #fff; border-radius: 18px; padding: 16px; box-shadow: var(--shadow); }
+.grocery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+.grocery-item { display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 13px; font-weight: 700; color: var(--ink-soft); }
+.grocery-item::before { content: '◯'; color: var(--purple); font-size: 14px; font-weight: 900; }
+.grocery-tip { background: var(--yellow-light); border-radius: 12px; padding: 12px; font-size: 13px; font-weight: 700; color: var(--ink-soft); margin-top: 12px; line-height: 1.4; display: flex; gap: 8px; align-items: flex-start; }
+
+@media (max-width: 360px) {
+  .greeting { font-size: 24px; }
+  .tip-headline { font-size: 24px; }
+  .ph-num { font-size: 64px; }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <div class="header">
+    <div>
+      <div class="brand">BodyResetWithMe</div>
+      <div class="greeting">Hey there <span class="wave">👋</span></div>
+      <div class="date" id="hdr-date">—</div>
+    </div>
+    <div class="header-right">
+      <div class="streak-pill"><span class="fire">🔥</span><span id="hdr-streak">0</span></div>
+      <button class="btn-icon" id="btnSettings" title="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- HOME -->
+  <div class="page active" id="page-home">
+    <div class="tip-card">
+      <div class="tip-eyebrow">✨ Today's slim tip</div>
+      <h2 class="tip-headline" id="tipHeadline">—</h2>
+      <p class="tip-body" id="tipBody">—</p>
+      <div class="tip-meta">
+        <div class="tip-pill"><div class="label">Habit</div><div class="val" id="tipHabit">—</div></div>
+        <div class="tip-pill"><div class="label">Action</div><div class="val" id="tipAction">—</div></div>
+        <div class="tip-pill"><div class="label">Win</div><div class="val" id="tipBenefit">—</div></div>
+      </div>
+      <div class="tip-actions">
+        <button class="btn-primary" id="btnDone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path d="M20 6L9 17l-5-5"/></svg> Mark done
+        </button>
+        <button class="btn-shuffle" id="btnShuffle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="section-h"><div class="title">🎯 Today's goals</div><div class="num" id="checkProgress">0/4</div></div>
+    <div class="stat-grid">
+      <div class="stat" data-key="water"><div class="stat-top"><div class="stat-icon">💧</div><div class="check"></div></div><div class="stat-label">Water</div><div class="stat-val">2L<span class="stat-unit">/day</span></div></div>
+      <div class="stat" data-key="steps"><div class="stat-top"><div class="stat-icon">🚶</div><div class="check"></div></div><div class="stat-label">Steps</div><div class="stat-val">8K<span class="stat-unit">+</span></div></div>
+      <div class="stat" data-key="workout"><div class="stat-top"><div class="stat-icon">🧘</div><div class="check"></div></div><div class="stat-label">Workout</div><div class="stat-val">10<span class="stat-unit">min</span></div></div>
+      <div class="stat" data-key="eating"><div class="stat-top"><div class="stat-icon">🥗</div><div class="check"></div></div><div class="stat-label">Clean eat</div><div class="stat-val">all<span class="stat-unit">day</span></div></div>
+    </div>
+  </div>
+
+  <!-- TODAY -->
+  <div class="page" id="page-today"><div id="todayContent"></div></div>
+
+  <!-- PROGRAM -->
+  <div class="page" id="page-program">
+    <div class="program-intro">
+      <div class="pi-emoji">🌟</div>
+      <div class="pi-title">Pick your glow-up</div>
+      <div class="pi-text">One mode. One transformation. Tap to start.</div>
+    </div>
+    <div class="program-card" data-mode="reset">
+      <div class="pcard-head"><div class="pcard-emoji">💨</div><div><div class="pcard-tag">7-day program</div><div class="pcard-title">Body Reset</div></div></div>
+      <div class="pcard-desc">Bye-bye bloat 👋 Flatter stomach in 7 days.</div>
+      <div class="pcard-foot"><div class="pcard-bar"><div class="seg fill"></div><div class="seg fill"></div><div class="seg fill"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div></div><div class="pcard-status">Easy</div></div>
+    </div>
+    <div class="program-card" data-mode="fatloss">
+      <div class="pcard-head"><div class="pcard-emoji">🔥</div><div><div class="pcard-tag">14-day program</div><div class="pcard-title">Fat Loss</div></div></div>
+      <div class="pcard-desc">Real fat loss. Looser clothes. Visible waist drop.</div>
+      <div class="pcard-foot"><div class="pcard-bar"><div class="seg fill"></div><div class="seg fill"></div><div class="seg fill"></div><div class="seg fill"></div><div class="seg fill"></div><div class="seg"></div><div class="seg"></div></div><div class="pcard-status">Medium</div></div>
+    </div>
+    <div class="program-card" data-mode="hawker">
+      <div class="pcard-head"><div class="pcard-emoji">🍜</div><div><div class="pcard-tag">7-day program</div><div class="pcard-title">Hawker Survival</div></div></div>
+      <div class="pcard-desc">Eat at any kopitiam or mamak — without the bloat or guilt.</div>
+      <div class="pcard-foot"><div class="pcard-bar"><div class="seg fill"></div><div class="seg fill"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div></div><div class="pcard-status">Easy</div></div>
+    </div>
+    <div class="program-card" data-mode="lazy">
+      <div class="pcard-head"><div class="pcard-emoji">🚶</div><div><div class="pcard-tag">14-day program</div><div class="pcard-title">Lazy Fat Loss</div></div></div>
+      <div class="pcard-desc">Just walk + 4 simple rules. Minimum effort, real results.</div>
+      <div class="pcard-foot"><div class="pcard-bar"><div class="seg fill"></div><div class="seg fill"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div></div><div class="pcard-status">Easy</div></div>
+    </div>
+    <div class="program-card" data-mode="maintain">
+      <div class="pcard-head"><div class="pcard-emoji">🌿</div><div><div class="pcard-tag">Ongoing</div><div class="pcard-title">Chill Mode</div></div></div>
+      <div class="pcard-desc">Just daily tips. No pressure. Stay consistent.</div>
+      <div class="pcard-foot"><div class="pcard-bar"><div class="seg fill"></div><div class="seg fill"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div></div><div class="pcard-status">Easy</div></div>
+    </div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="page" id="page-progress">
+    <div class="progress-hero">
+      <div class="ph-fire">🔥</div>
+      <div class="ph-num" id="streakBig">0</div>
+      <div class="ph-label">day streak</div>
+      <div class="ph-sub" id="streakSub">start your first day</div>
+      <div class="ph-bar" id="streakBar"></div>
+    </div>
+
+    <button class="log-cta" id="btnLog"><span class="plus">+</span>Log today's progress</button>
+
+    <div class="section-h"><div class="title">📅 This week</div><div class="num">7 days</div></div>
+    <div class="week-grid" id="weekGrid"></div>
+
+    <div class="section-h"><div class="title">📏 Body tracking</div><div class="num" id="entryCount">0 entries</div></div>
+    <div class="body-stats">
+      <div class="body-stat" data-color="pink" data-stat="waist">
+        <div class="bs-edit-hint">✎</div>
+        <div class="bs-emoji">📐</div><div class="bs-label">Waist</div>
+        <div class="bs-val empty" id="bsWaist">— <span class="bs-unit">cm</span></div>
+        <div class="bs-trend empty" id="bsWaistTrend">tap to log</div>
+      </div>
+      <div class="body-stat" data-color="orange" data-stat="weight">
+        <div class="bs-edit-hint">✎</div>
+        <div class="bs-emoji">⚖️</div><div class="bs-label">Weight</div>
+        <div class="bs-val empty" id="bsWeight">— <span class="bs-unit">kg</span></div>
+        <div class="bs-trend empty" id="bsWeightTrend">tap to log</div>
+      </div>
+      <div class="body-stat" data-color="mint" data-stat="mood">
+        <div class="bs-edit-hint">✎</div>
+        <div class="bs-emoji">😌</div><div class="bs-label">How you feel</div>
+        <div class="bs-val empty" id="bsMood">—</div>
+        <div class="bs-trend empty" id="bsMoodTrend">tap to log</div>
+      </div>
+      <div class="body-stat" data-color="yellow" data-stat="workouts">
+        <div class="bs-emoji">💪</div><div class="bs-label">Workouts</div>
+        <div class="bs-val" id="workoutCount">0<span class="bs-unit">done</span></div>
+        <div class="bs-trend">total all-time</div>
+      </div>
+    </div>
+
+    <div class="mini-chart">
+      <div class="mc-head"><div class="mc-title">📐 Waist trend</div><div class="mc-meta" id="waistMeta">last 14 days</div></div>
+      <div class="mc-chart" id="waistChart"></div>
+    </div>
+    <div class="mini-chart">
+      <div class="mc-head"><div class="mc-title">⚖️ Weight trend</div><div class="mc-meta" id="weightMeta">last 14 days</div></div>
+      <div class="mc-chart" id="weightChart"></div>
+    </div>
+
+    <div class="section-h"><div class="title">📓 History</div><div class="num" id="historyCount">0</div></div>
+    <div id="historyContainer"></div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div class="page" id="page-settings">
+    <div class="section-h" style="margin-top: 8px;"><div class="title">⚙️ Settings</div></div>
+
+    <div class="settings-header">Connections</div>
+    <div class="settings-section">
+      <div class="settings-row" id="rowZepp">
+        <div class="sr-icon" style="background: var(--mint-light);">⌚</div>
+        <div class="sr-info"><div class="sr-title">Auto-sync watch data</div><div class="sr-sub">Apple Health & Health Connect</div></div>
+        <div class="sr-soon">SOON</div>
+      </div>
+      <div class="settings-row">
+        <div class="sr-icon" style="background: var(--purple-light);">✍️</div>
+        <div class="sr-info"><div class="sr-title">Manual tracking</div><div class="sr-sub">Active · log from Progress</div></div>
+      </div>
+    </div>
+
+    <div class="settings-header">App</div>
+    <div class="settings-section">
+      <div class="settings-row">
+        <div class="sr-icon" style="background: var(--yellow-light);">🔔</div>
+        <div class="sr-info"><div class="sr-title">Notifications</div><div class="sr-sub">Daily tip, reminders</div></div>
+        <div class="sr-soon">SOON</div>
+      </div>
+      <div class="settings-row" id="rowReset">
+        <div class="sr-icon" style="background: var(--pink-light);">🗑️</div>
+        <div class="sr-info"><div class="sr-title">Reset all data</div><div class="sr-sub">Clear progress and start over</div></div>
+        <div class="sr-chev">›</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <button class="nav-btn active" data-page="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11l9-8 9 8v10a2 2 0 0 1-2 2h-4a1 1 0 0 1-1-1v-5h-4v5a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V11z"/></svg>Home
+    </button>
+    <button class="nav-btn" data-page="today">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Today
+    </button>
+    <button class="nav-btn" data-page="program">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2L14 8h6l-5 4 2 6-5-4-5 4 2-6-5-4h6z"/></svg>Plans
+    </button>
+    <button class="nav-btn" data-page="progress">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M7 16l4-4 4 4 5-7"/></svg>Progress
+    </button>
+  </nav>
+
+  <div class="toast" id="toast">Saved ✓</div>
+
+  <!-- LOG MODAL -->
+  <div class="modal-bg" id="logModal">
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <div class="modal-title">📝 Log progress</div>
+      <div class="modal-sub" id="logModalSub">Today</div>
+
+      <div class="field-group">
+        <div class="fg-label">📐 Waist</div>
+        <div class="fg-input-row">
+          <input type="number" inputmode="decimal" step="0.1" id="inputWaist" placeholder="74.5" />
+          <div class="fg-unit">cm</div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="fg-label">⚖️ Weight</div>
+        <div class="fg-input-row">
+          <input type="number" inputmode="decimal" step="0.1" id="inputWeight" placeholder="62.0" />
+          <div class="fg-unit">kg</div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="fg-label">😌 How do you feel?</div>
+        <div class="mood-row">
+          <button class="mood-btn" data-mood="bloated">😣<span class="mood-label">Bloat</span></button>
+          <button class="mood-btn" data-mood="meh">😐<span class="mood-label">Meh</span></button>
+          <button class="mood-btn" data-mood="okay">🙂<span class="mood-label">Okay</span></button>
+          <button class="mood-btn" data-mood="good">😌<span class="mood-label">Good</span></button>
+          <button class="mood-btn" data-mood="great">✨<span class="mood-label">Great</span></button>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-cancel" id="btnCancelLog">Cancel</button>
+        <button class="btn-save" id="btnSaveLog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path d="M20 6L9 17l-5-5"/></svg>Save
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRM MODAL -->
+  <div class="modal-bg" id="confirmModal">
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <div id="confirmContent"></div>
+    </div>
+  </div>
+
+  <!-- SOON MODAL -->
+  <div class="modal-bg" id="soonModal">
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <div style="text-align: center; padding: 8px 0 4px;">
+        <div style="font-size: 56px; margin-bottom: 8px;" class="es-icon">⌚</div>
+        <div class="modal-title" style="font-size: 24px;">Auto-sync coming soon</div>
+        <div class="modal-sub" style="margin: 8px auto 16px; max-width: 320px;">We're building a clean way to read your watch data from <strong>Apple Health</strong> or <strong>Health Connect</strong>. For now, log progress manually.</div>
+      </div>
+      <div class="confirm-list">
+        <div class="cl-title">📦 What's coming</div>
+        <ul>
+          <li>⚖️ Auto-imported weight from your scale</li>
+          <li>🚶 Daily steps, no typing</li>
+          <li>🌙 Sleep + ❤️ heart rate trends</li>
+          <li>💪 Watch-logged workouts</li>
+        </ul>
+      </div>
+      <div class="modal-actions"><button class="btn-save" id="btnSoonClose" style="flex: 1;">Got it</button></div>
+    </div>
+  </div>
+
+  <!-- FULL MEAL PLAN MODAL -->
+  <div class="modal-bg" id="fullPlanModal">
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <div id="fullPlanContent"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const STATE = {
+  mode: 'maintain', day: 1, streak: 0,
+  tipDoneToday: false, tipDoneDate: null,
+  checks: { water: false, steps: false, workout: false, eating: false },
+  exercisesDone: {},
+  entries: {},
+  // Hawker mode: cache of randomly picked meals per day
+  // shape: { '2025-04-26': { breakfast: {...}, lunch: {...}, dinner: {...}, drink: '...' } }
+  hawkerPicks: {},
+  // Show full meal plan modal toggle
+  showFullPlan: false,
+};
+
+const TIPS = {
+  general: [
+    { h: "Walk for <em>10 min</em> after meals", b: "It's the easiest fat-loss hack. Blood sugar drops, bloating eases, and you barely tried.", habit: "Post-meal walk", action: "10 min", benefit: "Less bloat" },
+    { h: "Eat <em>protein</em> first", b: "Start every meal with the protein. You'll fill up faster and skip the sugar crash.", habit: "Protein first", action: "Each meal", benefit: "No cravings" },
+    { h: "Stop drinking your <em>calories</em>", b: "Juice and soda don't fill you up — but they wreck your waistline. Swap for sparkling water.", habit: "No liquid sugar", action: "Today", benefit: "Lighter belly" },
+    { h: "Sleep is the <em>secret</em>", b: "7+ hours regulates the hormones that make you hungry. Bad sleep = next-day cravings.", habit: "Sleep 7h+", action: "Tonight", benefit: "Hormone reset" },
+    { h: "Chew until it's <em>liquid</em>", b: "20 chews per bite. Slower eating = smaller portions and way less bloating.", habit: "Chew slow", action: "Every meal", benefit: "Better digestion" },
+    { h: "Walk after <em>dinner</em>", b: "15 minutes after dinner stops fat from being stored overnight. Tiny effort, big payoff.", habit: "Evening walk", action: "15 min", benefit: "No fat storage" },
+  ],
+  reset: [
+    { h: "Drink water <em>before</em> meals", b: "A glass 20 min before eating reduces portions and flushes water retention.", habit: "Pre-meal water", action: "300ml × 3", benefit: "Less retention" },
+    { h: "Skip <em>salty</em> stuff today", b: "Sodium pulls water under your skin. No soup, soy sauce, or chips for one day.", habit: "Low sodium", action: "Today", benefit: "Visibly flatter" },
+    { h: "<em>Half</em> your night carbs", b: "Cut evening rice or bread by half. Carbs at night hold 3g of water per gram.", habit: "Carb cut PM", action: "Half portion", benefit: "Wake flat" },
+    { h: "Stomach <em>vacuum</em> × 3", b: "Exhale fully, suck belly to spine, hold 15s. Hits deep abs nothing else can.", habit: "Vacuum drill", action: "3 × 15s", benefit: "Inner core" },
+    { h: "<em>Zero</em> fried food today", b: "One day off frying changes your stomach by tomorrow. Inflammation is the silent bloater.", habit: "No fry day", action: "All meals", benefit: "Less inflammation" },
+  ],
+  fatloss: [
+    { h: "Keep rice <em>small</em> today", b: "Half your usual rice. Add a fistful of veg to feel just as full.", habit: "Half carbs", action: "Lunch + dinner", benefit: "Calorie drop" },
+    { h: "Walk after <em>lunch</em>", b: "20 min after your biggest meal kills the glucose spike that drives fat storage.", habit: "Post-lunch walk", action: "20 min", benefit: "Less storage" },
+    { h: "Protein <em>every</em> meal", b: "Palm-sized portion three times a day. Burns calories to digest, keeps muscle.", habit: "Palm of protein", action: "3× daily", benefit: "Muscle stays" },
+    { h: "Hit <em>10K</em> steps", b: "10,000 steps burns about 400 kcal. That's your dessert handled, no gym needed.", habit: "Walk 10k", action: "All day", benefit: "400 kcal burn" },
+    { h: "<em>No</em> liquid sugar", b: "Sweet coffee, juice, kombucha — invisible calories that block fat loss. Water + black coffee.", habit: "Zero liquid kcal", action: "Today", benefit: "Faster loss" },
+  ],
+  hawker: [
+    { h: "Half rice, <em>full</em> protein", b: "Tell the auntie 'nasi sikit'. Same satisfaction, way less carbs. Add extra chicken or fish.", habit: "Nasi sikit", action: "Every order", benefit: "Half the carbs" },
+    { h: "Soup beats <em>dry</em> noodles", b: "Soup-based dishes have less oil and fewer calories. Choose tom yum, fish soup, or wantan over fried mee.", habit: "Order soup", action: "Lunch or dinner", benefit: "Less oil" },
+    { h: "Skip the <em>kuah</em>", b: "Curry gravy and santan add 200+ hidden calories. Ask for sauce on the side.", habit: "Sauce aside", action: "Today", benefit: "Lighter meal" },
+    { h: "<em>Kopi O kosong</em> only", b: "Bubble tea, teh tarik, milo ais — that's a meal in a cup. Black coffee or plain tea instead.", habit: "Kopi O kosong", action: "All day", benefit: "300 kcal saved" },
+    { h: "<em>One</em> carb per meal", b: "Don't pair rice with mee. Don't pair roti with rice. Pick one and you're already winning.", habit: "Single carb", action: "Each meal", benefit: "No carb overload" },
+    { h: "Skin <em>off</em> your chicken", b: "Chicken rice with no skin saves 100+ calories instantly. Same taste, less fat.", habit: "Skinless", action: "Chicken meals", benefit: "Lower fat" },
+  ],
+  lazy: [
+    { h: "Walk after <em>dinner</em>", b: "15 minutes outside is all it takes. No gym, no plan — just walk.", habit: "Evening walk", action: "15 min", benefit: "Burns dinner" },
+    { h: "<em>Protein</em> at every meal", b: "Eggs, chicken, fish, tofu, yogurt. One thing per meal. That's it.", habit: "One protein", action: "3× daily", benefit: "Stay full" },
+    { h: "<em>No</em> sugary drinks", b: "Easiest fat loss rule ever. Just water, black coffee, or unsweetened tea.", habit: "Water only", action: "Today", benefit: "Effortless loss" },
+    { h: "Light <em>dinner</em> tonight", b: "Soup, veg, or just protein. Heavy carbs at night get stored. Keep it small.", habit: "Light PM", action: "Tonight", benefit: "Wake lighter" },
+    { h: "Park <em>far</em> on purpose", b: "Park at the back of the lot. Take stairs. Walk to the next shop. Free steps.", habit: "Sneak steps", action: "All day", benefit: "Easy 10k" },
+    { h: "<em>No</em> fried snacks", b: "Skip kerepek, fries, fried chicken today. One day off frying changes a lot.", habit: "No fry day", action: "Today", benefit: "Less inflammation" },
+  ],
+};
+
+const PROGRAMS = {
+  reset: {
+    name: "7-Day Body Reset", duration: 7, quote: "Less bloat. Lighter you. ✨",
+    // Multi-day meal plan — same plan repeats but varies by day so user can grocery-shop weekly
+    mealPlan: [
+      // Day 1
+      [
+        { type: "breakfast", time: "Breakfast", icon: "🍳", name: "Eggs & yogurt", detail: "2 boiled eggs, plain yogurt, a few berries. Black coffee or green tea." },
+        { type: "lunch", time: "Lunch", icon: "🥗", name: "Chicken + rice + greens", detail: "Grilled chicken breast, ½ cup rice, mixed leafy greens. Lemon water." },
+        { type: "dinner", time: "Dinner", icon: "🍲", name: "Clear fish soup", detail: "Steamed fish in clear broth, lots of cooked vegetables. No noodles." },
+      ],
+      // Day 2
+      [
+        { type: "breakfast", time: "Breakfast", icon: "🥣", name: "Overnight oats", detail: "Rolled oats + Greek yogurt + chia + berries. No added sugar." },
+        { type: "lunch", time: "Lunch", icon: "🥗", name: "Tofu stir-fry + small rice", detail: "Tofu with broccoli & capsicum, ½ cup brown rice. Light soy." },
+        { type: "dinner", time: "Dinner", icon: "🍵", name: "Miso soup + steamed fish", detail: "Light miso, steamed white fish, blanched bok choy." },
+      ],
+      // Day 3
+      [
+        { type: "breakfast", time: "Breakfast", icon: "🍳", name: "Veggie omelette", detail: "2 eggs with spinach + tomato. Black coffee, no sugar." },
+        { type: "lunch", time: "Lunch", icon: "🥗", name: "Tuna salad bowl", detail: "Tuna, cucumber, cherry tomato, leafy greens, olive oil + lemon." },
+        { type: "dinner", time: "Dinner", icon: "🍲", name: "Chicken & veg soup", detail: "Clear chicken broth with carrots, celery, shredded chicken." },
+      ],
+      // Day 4
+      [
+        { type: "breakfast", time: "Breakfast", icon: "🥛", name: "Greek yogurt bowl", detail: "Plain Greek yogurt + berries + crushed almonds." },
+        { type: "lunch", time: "Lunch", icon: "🥗", name: "Grilled fish + sweet potato", detail: "Grilled fish, ½ small sweet potato, large salad." },
+        { type: "dinner", time: "Dinner", icon: "🍲", name: "Tom yum (clear, no santan)", detail: "Clear tom yum with prawns or chicken + veg. No coconut milk." },
+      ],
+      // Day 5
+      [
+        { type: "breakfast", time: "Breakfast", icon: "🍳", name: "Eggs + avocado", detail: "2 boiled eggs, ¼ avocado, cucumber slices. Green tea." },
+        { type: "lunch", time: "Lunch", icon: "🥗", name: "Chicken salad wrap", detail: "Grilled chicken in a lettuce wrap, hummus, tomato, cucumber." },
+        { type: "dinner", time: "Dinner", icon: "🍲", name: "Steamed tofu + bok choy", detail: "Steamed silken tofu, garlic bok choy, light soy + sesame oil." },
+      ],
+      // Day 6
+      [
+        { type: "breakfast", time: "Breakfast", icon: "🥣", name: "Chia pudding", detail: "Chia + unsweetened almond milk + a few blueberries." },
+        { type: "lunch", time: "Lunch", icon: "🥗", name: "Salmon + greens + ½ rice", detail: "Pan-seared salmon, ½ cup rice, sautéed kale or spinach." },
+        { type: "dinner", time: "Dinner", icon: "🍲", name: "Wonton soup (no noodles)", detail: "Just the wontons + broth + greens. Skip the noodles tonight." },
+      ],
+      // Day 7
+      [
+        { type: "breakfast", time: "Breakfast", icon: "🍳", name: "Egg white scramble", detail: "3 egg whites + 1 whole egg, mushrooms, herbs. Black coffee." },
+        { type: "lunch", time: "Lunch", icon: "🥗", name: "Chicken + quinoa salad", detail: "Grilled chicken, ½ cup quinoa, lots of veg, lemon dressing." },
+        { type: "dinner", time: "Dinner", icon: "🍲", name: "Veggie + tofu hotpot", detail: "Light broth, tofu, mushrooms, greens. No noodles, no rice." },
+      ],
+    ],
+    grocery: ["Eggs (1 dozen)", "Plain Greek yogurt (large tub)", "Rolled oats", "Chia seeds", "Berries (frozen ok)", "Chicken breast (500g)", "White fish fillets (400g)", "Salmon (200g)", "Tuna (canned, 2)", "Tofu (silken + firm)", "Mixed leafy greens", "Bok choy", "Spinach", "Broccoli", "Capsicum", "Cucumber", "Tomato", "Avocado (1)", "Mushrooms", "Sweet potato (1)", "Brown rice", "Quinoa", "Almonds", "Lemons (3)", "Garlic, ginger", "Light soy, sesame oil", "Miso paste"],
+    exercises: [
+      { name: "Stomach vacuum", spec: "3 × 15–20s" },
+      { name: "Plank", spec: "2 × 30–45s" },
+      { name: "Dead bug", spec: "10 reps" },
+      { name: "Waist twist", spec: "20 reps" },
+    ],
+    targets: { water: "2–2.5L", steps: "8–10K", workout: "5–10 min" },
+  },
+  fatloss: {
+    name: "14-Day Fat Loss", duration: 14, quote: "Burn deeper. Waist down. 🔥",
+    mealPlan: [
+      // Days 1-7 form a week's plan — repeats for week 2
+      [
+        { type: "breakfast", time: "Breakfast", icon: "🍳", name: "3-egg scramble", detail: "3 eggs with spinach + tomato. Black coffee, no sugar." },
+        { type: "lunch", time: "Lunch", icon: "🍱", name: "Chicken + ½ rice + salad", detail: "150g grilled chicken, ½ cup rice, large salad with olive oil." },
+        { type: "dinner", time: "Dinner", icon: "🥢", name: "Steamed fish + veg", detail: "Steamed fish, broccoli + bok choy. No starch." },
+      ],
+      [
+        { type: "breakfast", time: "Breakfast", icon: "🥛", name: "Greek yogurt + seeds", detail: "200g plain Greek yogurt, chia, a few berries." },
+        { type: "lunch", time: "Lunch", icon: "🍱", name: "Tuna salad bowl", detail: "Tuna, lettuce, cucumber, tomato, ¼ avocado, lemon dressing." },
+        { type: "dinner", time: "Dinner", icon: "🥢", name: "Tofu stir-fry", detail: "Firm tofu with mixed veg + light soy. No rice tonight." },
+      ],
+      [
+        { type: "breakfast", time: "Breakfast", icon: "🍳", name: "Veggie omelette", detail: "2 eggs + mushrooms + capsicum + spinach." },
+        { type: "lunch", time: "Lunch", icon: "🍱", name: "Salmon + ½ sweet potato", detail: "Pan-seared salmon, ½ small sweet potato, sautéed greens." },
+        { type: "dinner", time: "Dinner", icon: "🥢", name: "Chicken soup + veg", detail: "Clear chicken broth with shredded chicken + bok choy." },
+      ],
+      [
+        { type: "breakfast", time: "Breakfast", icon: "🥣", name: "Protein oats", detail: "½ cup oats + scoop protein powder + berries." },
+        { type: "lunch", time: "Lunch", icon: "🍱", name: "Chicken wrap", detail: "Grilled chicken, lettuce wrap, hummus, cucumber, tomato." },
+        { type: "dinner", time: "Dinner", icon: "🥢", name: "Prawn stir-fry", detail: "Prawns + broccoli + capsicum, garlic, light soy. No rice." },
+      ],
+      [
+        { type: "breakfast", time: "Breakfast", icon: "🍳", name: "Eggs + avocado", detail: "2 boiled eggs, ¼ avocado, cucumber. Black coffee." },
+        { type: "lunch", time: "Lunch", icon: "🍱", name: "Beef salad bowl", detail: "100g lean beef strips on greens, light vinaigrette." },
+        { type: "dinner", time: "Dinner", icon: "🥢", name: "Tom yum (clear)", detail: "Clear tom yum with prawns + veg. No coconut, no noodles." },
+      ],
+      [
+        { type: "breakfast", time: "Breakfast", icon: "🥛", name: "Yogurt + nuts", detail: "Plain Greek yogurt + crushed almonds + cinnamon." },
+        { type: "lunch", time: "Lunch", icon: "🍱", name: "Quinoa chicken bowl", detail: "Grilled chicken, ½ cup quinoa, roasted veg." },
+        { type: "dinner", time: "Dinner", icon: "🥢", name: "Steamed tofu + greens", detail: "Silken tofu, garlic bok choy. Light soy + sesame oil." },
+      ],
+      [
+        { type: "breakfast", time: "Breakfast", icon: "🍳", name: "Cheat-light brunch", detail: "2 eggs + 1 slice wholegrain toast + tomato. One day with toast is fine." },
+        { type: "lunch", time: "Lunch", icon: "🍱", name: "Sashimi + edamame", detail: "Salmon/tuna sashimi, edamame, miso soup. No rice." },
+        { type: "dinner", time: "Dinner", icon: "🥢", name: "Chicken + roast veg", detail: "Roasted chicken thigh (skin off), roasted zucchini + capsicum." },
+      ],
+    ],
+    grocery: ["Eggs (2 dozen)", "Greek yogurt (2 large tubs)", "Oats", "Chia seeds", "Protein powder (optional)", "Chicken breast (1kg)", "Chicken thigh (skinless, 400g)", "Salmon (300g)", "White fish (400g)", "Tuna (canned, 3)", "Prawns (300g)", "Lean beef (200g)", "Sashimi (weekend treat)", "Tofu (firm + silken)", "Edamame (frozen)", "Mixed leafy greens", "Spinach, bok choy, broccoli", "Capsicum, mushrooms, zucchini", "Cucumber, tomato, lettuce", "Avocado (2)", "Sweet potato (1)", "Quinoa", "Hummus", "Almonds", "Berries (frozen)", "Lemons (4)", "Wholegrain bread (1 loaf)", "Light soy, sesame oil"],
+    exercises: [
+      { name: "Stomach vacuum", spec: "3 × 20s" },
+      { name: "Plank", spec: "2 × 45s" },
+      { name: "Dead bug", spec: "12 reps" },
+      { name: "Glute bridge", spec: "15 reps" },
+      { name: "Waist twist", spec: "25 reps" },
+    ],
+    targets: { water: "2–2.5L", steps: "9–11K", workout: "10 min", calories: "1200–1300" },
+  },
+  hawker: {
+    name: "7-Day Hawker Survival", duration: 7, quote: "Eat out without setbacks. 🍜",
+    // Hawker uses meal POOLS — each day randomly picks one from each list, with reroll
+    mealPool: {
+      breakfast: [
+        { icon: "☕", name: "Soft-boiled eggs + kopi O kosong", detail: "2 half-boiled eggs, black kopi no sugar. Skip the kaya toast." },
+        { icon: "🥣", name: "Plain oatmeal + boiled egg", detail: "Plain oats from kopitiam (no sugar), 1 boiled egg." },
+        { icon: "🍞", name: "1 slice wholemeal + egg + kopi O", detail: "Just one slice toast, scrambled or boiled egg, black coffee." },
+        { icon: "🥛", name: "Plain yogurt + fruit", detail: "From mart — plain yogurt and a banana or apple. Keep it simple." },
+        { icon: "🍵", name: "Chee cheong fun (small, no sweet sauce)", detail: "Small portion, ask for less sweet sauce. Add a hard-boiled egg." },
+      ],
+      lunch: [
+        { icon: "🍚", name: "Chicken rice (smart order)", detail: "Half rice, no skin, extra cucumber. Soup on the side. Chili optional." },
+        { icon: "🍜", name: "Yong tau foo (clear soup)", detail: "Mostly tofu, fish balls, veg. Skip noodles or take small. No fried items." },
+        { icon: "🍲", name: "Fish head curry rice (small)", detail: "Half rice, focus on fish + veg. Skim oil off the curry. Plain water." },
+        { icon: "🥗", name: "Economy rice (mixed veg)", detail: "1 protein (steamed/grilled), 2 veg, half rice. Skip fried + curry gravy." },
+        { icon: "🍱", name: "Bento (Japanese)", detail: "Salmon teriyaki or grilled chicken bento. Eat half the rice only." },
+        { icon: "🥘", name: "Nasi lemak (split it)", detail: "Eat half the rice + protein + sambal + cucumber. Skip the fried anchovies." },
+        { icon: "🍜", name: "Wantan mee (dry → soup)", detail: "Order soup version. Less oil, less calories. Extra greens." },
+      ],
+      dinner: [
+        { icon: "🍲", name: "Fish soup + veg", detail: "Skip the noodles or take small portion. Order extra greens. Plain water." },
+        { icon: "🍵", name: "Tom yum (clear, no santan)", detail: "Clear tom yum with prawns or chicken. No noodles tonight." },
+        { icon: "🥗", name: "Salad + grilled protein", detail: "Mixed salad with grilled chicken or fish. Dressing on the side." },
+        { icon: "🍲", name: "Steamboat (clear broth)", detail: "Clear broth, lots of veg + protein, skip noodles + processed balls." },
+        { icon: "🥢", name: "Chinese stir-fry (request less oil)", detail: "Steamed fish + sayur. Ask for less oil, less salt. ½ rice or skip." },
+        { icon: "🍣", name: "Sashimi + miso soup", detail: "Sashimi platter, edamame, miso. Skip the sushi rice tonight." },
+        { icon: "🍢", name: "Yakitori + greens", detail: "Grilled chicken skewers (no skin), grilled veg. No fried tempura." },
+      ],
+      drink: [
+        "Kopi O kosong (black, no sugar)",
+        "Plain water — refill twice",
+        "Chinese tea (no sugar)",
+        "Teh O kosong (plain tea, no milk no sugar)",
+        "Coconut water (one small only)",
+      ],
+    },
+    exercises: [
+      { name: "Walk after lunch", spec: "10 min" },
+      { name: "Walk after dinner", spec: "10 min" },
+      { name: "Stomach vacuum", spec: "3 × 15s" },
+      { name: "Waist twist", spec: "20 reps" },
+    ],
+    targets: { water: "2L", steps: "8–10K", workout: "10 min" },
+    avoid: ["Bubble tea & milk tea", "Fried + rice combos", "Double carbs (rice + mee)", "Heavy curry + santan dishes"],
+  },
+  lazy: {
+    name: "14-Day Lazy Fat Loss", duration: 14, quote: "Just walk + 4 rules. That's it. 🚶",
+    mealPlan: [
+      // Repeats weekly — only 7 distinct days needed
+      [
+        { type: "breakfast", time: "Breakfast", icon: "🍳", name: "2 boiled eggs + fruit", detail: "Eggs + a banana or apple. Black coffee or tea. 2 minutes done." },
+        { type: "lunch", time: "Lunch", icon: "🍱", name: "Anything you want — half carbs", detail: "Eat what you'd normally eat. Just half the rice/noodles. More protein, more veg." },
+        { type: "dinner", time: "Dinner", icon: "🍲", name: "Light dinner — soup or veg", detail: "Soup, salad, or just protein + veg. Skip rice tonight." },
+      ],
+      [
+        { type: "breakfast", time: "Breakfast", icon: "🥛", name: "Greek yogurt + berries", detail: "Plain Greek yogurt + handful of berries. Done." },
+        { type: "lunch", time: "Lunch", icon: "🍱", name: "Normal lunch, smart portion", detail: "Whatever's available. Protein first, half carbs, fill rest with veg." },
+        { type: "dinner", time: "Dinner", icon: "🍲", name: "Tofu / fish + greens", detail: "Steamed or pan-fried tofu/fish, any green veg. No rice." },
+      ],
+      [
+        { type: "breakfast", time: "Breakfast", icon: "🥣", name: "Oats + protein", detail: "½ cup oats with milk, half a banana sliced on top." },
+        { type: "lunch", time: "Lunch", icon: "🍱", name: "Sandwich or wrap", detail: "Wholegrain bread, chicken/tuna, lettuce, tomato. No fried." },
+        { type: "dinner", time: "Dinner", icon: "🍲", name: "Chicken soup", detail: "Clear chicken soup with veg. Filling, light, easy." },
+      ],
+      [
+        { type: "breakfast", time: "Breakfast", icon: "🍳", name: "Scrambled eggs + tomato", detail: "2-3 eggs scrambled with cherry tomatoes. 5 min done." },
+        { type: "lunch", time: "Lunch", icon: "🍱", name: "Salad + protein", detail: "Big salad with chicken, tuna, or boiled egg. Olive oil + lemon." },
+        { type: "dinner", time: "Dinner", icon: "🍲", name: "Steamed fish + bok choy", detail: "Steamed fish (frozen ok), garlic bok choy. Done in 15 min." },
+      ],
+      [
+        { type: "breakfast", time: "Breakfast", icon: "🥛", name: "Yogurt + nuts", detail: "Plain Greek yogurt + a small handful of almonds." },
+        { type: "lunch", time: "Lunch", icon: "🍱", name: "Leftovers from last night", detail: "Reheat last night's protein + add a fresh salad. Zero cooking." },
+        { type: "dinner", time: "Dinner", icon: "🍲", name: "Veggie + egg stir-fry", detail: "Whatever veg you have + 2 eggs scrambled in. No rice." },
+      ],
+      [
+        { type: "breakfast", time: "Breakfast", icon: "🍳", name: "Eggs + avocado toast", detail: "1 slice wholegrain + ¼ avocado + boiled egg." },
+        { type: "lunch", time: "Lunch", icon: "🍱", name: "Eat out — smart order", detail: "Restaurant lunch is fine. Half carbs, protein, water (not soda)." },
+        { type: "dinner", time: "Dinner", icon: "🍲", name: "Light bowl: protein + veg", detail: "Any protein + any cooked veg + a squeeze of lemon. Easy." },
+      ],
+      [
+        { type: "breakfast", time: "Breakfast", icon: "🥣", name: "Yogurt + oats + fruit", detail: "Mix yogurt + a few spoons of oats + fruit. Like overnight oats." },
+        { type: "lunch", time: "Lunch", icon: "🍱", name: "Free meal — control portion", detail: "Pick anything. Just stop when you're 80% full. Walk after." },
+        { type: "dinner", time: "Dinner", icon: "🍲", name: "Soup of choice", detail: "Any clear soup with protein + veg. Comforting and light." },
+      ],
+    ],
+    grocery: ["Eggs (1 dozen)", "Plain Greek yogurt (large tub)", "Oats", "Bananas + apples + berries", "Chicken breast (500g)", "White fish (frozen, 400g)", "Tuna (canned, 2)", "Tofu (firm)", "Mixed leafy greens", "Bok choy / spinach", "Tomatoes, cucumber", "Avocado (1)", "Mushrooms", "Wholegrain bread (1 small loaf)", "Almonds", "Lemons (2)", "Olive oil"],
+    exercises: [
+      { name: "Walk", spec: "9–11K steps" },
+      { name: "Stomach vacuum", spec: "3 × 15s" },
+      { name: "Plank (optional)", spec: "30s" },
+    ],
+    targets: { water: "2L", steps: "9–11K", workout: "5 min" },
+    rules: ["Protein every meal", "No sugary drinks", "No fried food", "Smaller carbs at dinner"],
+  },
+};
+
+const PROGRAM_DETAILS = {
+  reset: { emoji: '💨', tag: '7-day program', title: 'Body Reset', quote: 'Bye-bye bloat. Flatter you in 7 days. ✨',
+    stats: [
+      { icon: '📅', label: 'Duration', val: '7 days' },
+      { icon: '💧', label: 'Water', val: '2–2.5L' },
+      { icon: '🚶', label: 'Steps', val: '8–10K' },
+      { icon: '🧘', label: 'Workout', val: '5–10 min' },
+    ],
+    promises: ['Less bloating in 2–3 days', 'Visibly flatter stomach by day 7', 'Reduced water retention', "Daily plan you can't mess up"],
+    rules: ['No fried food, no sugary drinks', 'Low sodium meals', 'Smaller carbs at night'],
+    cta: "Let's debloat", toast: "Reset mode on! Let's go 💨",
+  },
+  fatloss: { emoji: '🔥', tag: '14-day program', title: 'Fat Loss', quote: 'Real fat loss. Looser clothes. 🔥',
+    stats: [
+      { icon: '📅', label: 'Duration', val: '14 days' },
+      { icon: '🔥', label: 'Calories', val: '1200–1300' },
+      { icon: '🚶', label: 'Steps', val: '9–11K' },
+      { icon: '🧘', label: 'Workout', val: '10 min' },
+    ],
+    promises: ['Real fat loss of 1–2.5 kg', 'Visible waist reduction', 'Clothes fit looser', 'Belly stays flatter'],
+    rules: ['Protein at every meal', 'Half your usual rice portions', 'No liquid sugar, no fried food'],
+    cta: "Start day 1", toast: "Fat loss begins! Day 1 🔥",
+  },
+  hawker: { emoji: '🍜', tag: '7-day program', title: 'Hawker Survival', quote: 'Eat at any kopitiam without setbacks. 🍜',
+    stats: [
+      { icon: '📅', label: 'Duration', val: '7 days' },
+      { icon: '🍚', label: 'Carbs', val: 'Half portion' },
+      { icon: '🚶', label: 'Steps', val: '8–10K' },
+      { icon: '☕', label: 'Drinks', val: 'Kopi O kosong' },
+    ],
+    promises: ['Eat out without gaining fat', 'Less bloat from hawker food', 'Smart-order rules made simple', 'Sustainable long-term habit'],
+    rules: ['Protein first, half rice', 'Soup > grilled > stir-fry > fried', 'No bubble tea or sweet drinks', 'No double carbs (rice + mee)'],
+    cta: "Eat smart", toast: "Hawker mode on! Order smart 🍜",
+  },
+  lazy: { emoji: '🚶', tag: '14-day program', title: 'Lazy Fat Loss', quote: 'Minimum effort. Maximum consistency. 🚶',
+    stats: [
+      { icon: '📅', label: 'Duration', val: '14 days' },
+      { icon: '🚶', label: 'Steps', val: '9–11K' },
+      { icon: '🍽️', label: 'Rules', val: 'Just 4' },
+      { icon: '🧘', label: 'Workout', val: 'Optional' },
+    ],
+    promises: ['0.5–1.5 kg fat loss', 'No calorie tracking', 'No complex workouts', 'Easy to keep doing forever'],
+    rules: ['Walk 9–11K steps daily', 'Protein every meal', 'No sugary drinks, no fried food', 'Smaller carbs at dinner'],
+    cta: "Keep it lazy", toast: "Lazy mode on! Just walk 🚶",
+  },
+  maintain: { emoji: '🌿', tag: 'Ongoing', title: 'Chill Mode', quote: 'Stay light. Stay consistent. No pressure. 🌿',
+    stats: [
+      { icon: '📅', label: 'Duration', val: 'Ongoing' },
+      { icon: '✨', label: 'Daily tips', val: 'Random' },
+      { icon: '🎯', label: 'Goals', val: '4 / day' },
+      { icon: '😌', label: 'Pressure', val: 'None' },
+    ],
+    promises: ['One tip per day, no overwhelm', 'Track 4 daily habits', 'Build streaks at your pace', 'No strict meal plan'],
+    rules: null,
+    cta: "Switch to chill", toast: "Chill mode activated 🌿",
+  },
+};
+
+const MOOD_EMOJI = { bloated: '😣', meh: '😐', okay: '🙂', good: '😌', great: '✨' };
+
+/* ============== HELPERS ============== */
+function todayKey() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function fmtDate(key) {
+  const [y, m, d] = key.split('-').map(Number);
+  const date = new Date(y, m-1, d);
+  const today = todayKey();
+  const yKey = (() => { const d = new Date(); d.setDate(d.getDate()-1); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; })();
+  if (key === today) return 'Today';
+  if (key === yKey) return 'Yesterday';
+  return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+}
+function dayName(key) {
+  const [y, m, d] = key.split('-').map(Number);
+  return new Date(y, m-1, d).toLocaleDateString('en-US', { weekday: 'short' });
+}
+
+/* ============== INIT ============== */
+function init() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('bodyresetwithme_v1') || 'null');
+    if (saved) Object.assign(STATE, saved);
+  } catch (e) {}
+
+  // Reset tip-done if it's a new day
+  if (STATE.tipDoneDate !== todayKey()) {
+    STATE.tipDoneToday = false;
+    STATE.checks = { water: false, steps: false, workout: false, eating: false };
+  }
+
+  setHeader();
+  pickTip();
+  renderHome();
+  renderTodayPage();
+  renderProgramPage();
+  renderProgressPage();
+  bindEvents();
+}
+
+function save() {
+  try { localStorage.setItem('bodyresetwithme_v1', JSON.stringify(STATE)); } catch (e) {}
+}
+
+function setHeader() {
+  const today = new Date();
+  document.getElementById('hdr-date').textContent = today.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+  document.getElementById('hdr-streak').textContent = STATE.streak;
+}
+
+/* ============== TIPS ============== */
+function pickTip() {
+  let pool = TIPS.general;
+  if (STATE.mode !== 'maintain') {
+    pool = Math.random() < 0.7 ? TIPS[STATE.mode] : TIPS.general;
+  }
+  const tip = pool[Math.floor(Math.random() * pool.length)];
+  document.getElementById('tipHeadline').innerHTML = tip.h;
+  document.getElementById('tipBody').textContent = tip.b;
+  document.getElementById('tipHabit').textContent = tip.habit;
+  document.getElementById('tipAction').textContent = tip.action;
+  document.getElementById('tipBenefit').textContent = tip.benefit;
+}
+
+/* ============== HOME ============== */
+function renderHome() {
+  ['water', 'steps', 'workout', 'eating'].forEach(k => {
+    const el = document.querySelector(`#page-home .stat[data-key="${k}"]`);
+    if (el) el.classList.toggle('done', STATE.checks[k]);
+  });
+  const doneCount = Object.values(STATE.checks).filter(Boolean).length;
+  document.getElementById('checkProgress').textContent = `${doneCount}/4`;
+
+  const btn = document.getElementById('btnDone');
+  if (STATE.tipDoneToday) {
+    btn.classList.add('done');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path d="M20 6L9 17l-5-5"/></svg> Done today! 🎉';
+  } else {
+    btn.classList.remove('done');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path d="M20 6L9 17l-5-5"/></svg> Mark done';
+  }
+}
+
+/* ============== TODAY (active program) ============== */
+/* ============== HAWKER MEAL PICKER ============== */
+function getHawkerMealsForToday(forceReroll = false) {
+  const k = todayKey();
+  if (!forceReroll && STATE.hawkerPicks[k]) return STATE.hawkerPicks[k];
+  const pool = PROGRAMS.hawker.mealPool;
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  const picks = {
+    breakfast: pick(pool.breakfast),
+    lunch: pick(pool.lunch),
+    dinner: pick(pool.dinner),
+    drink: pick(pool.drink),
+  };
+  STATE.hawkerPicks[k] = picks;
+  save();
+  return picks;
+}
+
+/* ============== TODAY ============== */
+function renderTodayPage() {
+  const c = document.getElementById('todayContent');
+  if (STATE.mode === 'maintain') {
+    c.innerHTML = `
+      <div class="empty-state">
+        <div class="es-icon">🌿</div>
+        <div class="es-title">You're chillin' 😎</div>
+        <div class="es-text">No active program. Daily tips are still on home. Pick a plan when you're ready to level up!</div>
+      </div>`;
+    return;
+  }
+  const p = PROGRAMS[STATE.mode];
+
+  // Exercises
+  const exHTML = p.exercises.map((ex, i) => {
+    const k = `${STATE.mode}_${STATE.day}_${i}`;
+    const done = STATE.exercisesDone[k];
+    return `<div class="ex-item ${done ? 'done' : ''}" data-ex-key="${k}"><div class="ex-num">${i+1}</div><div class="ex-info"><div class="ex-name">${ex.name}</div><div class="ex-spec">${ex.spec}</div></div><div class="ex-check"></div></div>`;
+  }).join('');
+
+  // === Build the meals section based on program type ===
+  let mealsSectionHTML = '';
+
+  if (p.mealPool) {
+    // HAWKER: random picks per day + reroll
+    const picks = getHawkerMealsForToday();
+    const mealCard = (m, time, type) => `<div class="meal-card" data-meal="${type}"><div class="meal-icon">${m.icon}</div><div class="meal-content"><div class="meal-time">${time}</div><div class="meal-name">${m.name}</div><div class="meal-detail">${m.detail}</div></div></div>`;
+    mealsSectionHTML = `
+      <div class="section-h">
+        <div class="title">🍽️ What to order today</div>
+        <button class="reroll-btn" id="btnReroll">🔄 Reroll</button>
+      </div>
+      ${mealCard(picks.breakfast, 'Breakfast', 'breakfast')}
+      ${mealCard(picks.lunch, 'Lunch', 'lunch')}
+      ${mealCard(picks.dinner, 'Dinner', 'dinner')}
+      <div class="meal-card" data-meal="drink">
+        <div class="meal-icon" style="background: var(--blue-light);">☕</div>
+        <div class="meal-content">
+          <div class="meal-time">Drink rule</div>
+          <div class="meal-name">${picks.drink}</div>
+          <div class="meal-detail">No bubble tea, no sugary drinks, no juice today.</div>
+        </div>
+      </div>
+    `;
+  } else if (p.mealPlan) {
+    // STRUCTURED PROGRAMS: show today's day from the plan
+    const dayIdx = (STATE.day - 1) % p.mealPlan.length;
+    const todayMeals = p.mealPlan[dayIdx];
+    const mealsHTML = todayMeals.map(m => `<div class="meal-card" data-meal="${m.type}"><div class="meal-icon">${m.icon}</div><div class="meal-content"><div class="meal-time">${m.time}</div><div class="meal-name">${m.name}</div><div class="meal-detail">${m.detail}</div></div></div>`).join('');
+    mealsSectionHTML = `
+      <div class="section-h">
+        <div class="title">🍽️ Today's meals</div>
+        <button class="plan-btn" id="btnFullPlan">📋 Full plan</button>
+      </div>
+      ${mealsHTML}
+    `;
+  }
+
+  // Optional avoid (hawker) or rules (lazy)
+  let extraListHTML = '';
+  if (p.avoid && p.avoid.length) {
+    extraListHTML = `
+      <div class="section-h"><div class="title">🚫 Auto-avoid</div><div class="num">${p.avoid.length} traps</div></div>
+      <div class="confirm-list avoid" style="margin-bottom: 14px;">
+        <ul>${p.avoid.map(x => `<li>${x}</li>`).join('')}</ul>
+      </div>
+    `;
+  } else if (p.rules && p.rules.length) {
+    extraListHTML = `
+      <div class="section-h"><div class="title">📋 Just ${p.rules.length} rules</div><div class="num">simple</div></div>
+      <div class="confirm-list" style="margin-bottom: 14px;">
+        <ul>${p.rules.map(x => `<li>${x}</li>`).join('')}</ul>
+      </div>
+    `;
+  }
+
+  const targetsHTML = `<div class="stat-grid">
+    <div class="stat" data-key="water"><div class="stat-top"><div class="stat-icon">💧</div><div class="check"></div></div><div class="stat-label">Water</div><div class="stat-val">${p.targets.water}</div></div>
+    <div class="stat" data-key="steps"><div class="stat-top"><div class="stat-icon">🚶</div><div class="check"></div></div><div class="stat-label">Steps</div><div class="stat-val">${p.targets.steps}</div></div>
+    <div class="stat" data-key="workout"><div class="stat-top"><div class="stat-icon">🧘</div><div class="check"></div></div><div class="stat-label">Workout</div><div class="stat-val">${p.targets.workout}</div></div>
+    ${p.targets.calories ? `<div class="stat" data-key="eating"><div class="stat-top"><div class="stat-icon">🔥</div><div class="check"></div></div><div class="stat-label">Calories</div><div class="stat-val">${p.targets.calories}</div></div>` : `<div class="stat" data-key="eating"><div class="stat-top"><div class="stat-icon">🥗</div><div class="check"></div></div><div class="stat-label">Eating</div><div class="stat-val">clean</div></div>`}
+  </div>`;
+
+  c.innerHTML = `
+    <div class="prog-hero">
+      <div class="ph-tag">${p.name}</div>
+      <div class="ph-day">Day ${STATE.day}<span class="small">/ ${p.duration}</span></div>
+      <div class="ph-quote">${p.quote}</div>
+    </div>
+    <div class="section-h"><div class="title">🎯 Today's goals</div><div class="num">Day ${STATE.day}</div></div>
+    ${targetsHTML}
+    ${mealsSectionHTML}
+    ${extraListHTML}
+    <div class="section-h"><div class="title">💪 Core workout</div><div class="num">${p.exercises.length} moves</div></div>
+    <div class="ex-list">${exHTML}</div>
+  `;
+
+  // Bind exercise toggles
+  c.querySelectorAll('.ex-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const k = item.dataset.exKey;
+      STATE.exercisesDone[k] = !STATE.exercisesDone[k];
+      item.classList.toggle('done');
+      save();
+    });
+  });
+  c.querySelectorAll('.stat[data-key]').forEach(stat => {
+    stat.classList.toggle('done', STATE.checks[stat.dataset.key]);
+    stat.addEventListener('click', () => {
+      const k = stat.dataset.key;
+      STATE.checks[k] = !STATE.checks[k];
+      stat.classList.toggle('done');
+      save();
+    });
+  });
+
+  // Reroll button (hawker)
+  const reroll = document.getElementById('btnReroll');
+  if (reroll) {
+    reroll.addEventListener('click', () => {
+      getHawkerMealsForToday(true);
+      renderTodayPage();
+      showToast('New picks for today 🎲');
+    });
+  }
+  // Full plan button (structured programs)
+  const planBtn = document.getElementById('btnFullPlan');
+  if (planBtn) {
+    planBtn.addEventListener('click', openFullPlanModal);
+  }
+}
+
+/* ============== PROGRAM ============== */
+function renderProgramPage() {
+  document.querySelectorAll('.program-card').forEach(card => {
+    const isActive = card.dataset.mode === STATE.mode;
+    card.classList.toggle('active', isActive);
+    const status = card.querySelector('.pcard-status');
+    if (isActive) status.textContent = 'Active ✓';
+    else status.textContent = ({ reset: 'Easy', fatloss: 'Medium', hawker: 'Easy', lazy: 'Easy', maintain: 'Easy' })[card.dataset.mode];
+  });
+}
+
+/* ============== PROGRESS ============== */
+function getSortedKeys() { return Object.keys(STATE.entries).sort(); }
+function getLatest(field) {
+  const keys = getSortedKeys().reverse();
+  for (const k of keys) {
+    const e = STATE.entries[k];
+    if (e && e[field] != null && e[field] !== '') return { key: k, value: e[field] };
+  }
+  return null;
+}
+function getNDaysAgo(field, n) {
+  const keys = getSortedKeys().reverse();
+  const target = Date.now() - n * 86400000;
+  for (const k of keys) {
+    const [y, m, d] = k.split('-').map(Number);
+    if (new Date(y, m-1, d).getTime() <= target) {
+      const e = STATE.entries[k];
+      if (e && e[field] != null) return e[field];
+    }
+  }
+  return null;
+}
+
+function renderProgressPage() {
+  document.getElementById('streakBig').textContent = STATE.streak;
+  const sub = STATE.streak === 0 ? 'start your first day 💪' :
+              STATE.streak < 3 ? 'momentum is building! 🚀' :
+              STATE.streak < 7 ? "you're on fire! 🔥" : 'unstoppable! 👑';
+  document.getElementById('streakSub').textContent = sub;
+
+  const bar = document.getElementById('streakBar');
+  bar.innerHTML = '';
+  for (let i = 0; i < 14; i++) {
+    const seg = document.createElement('div');
+    seg.className = 'pseg' + (i < STATE.streak ? ' fill' : '');
+    bar.appendChild(seg);
+  }
+
+  // Week grid
+  const wg = document.getElementById('weekGrid');
+  wg.innerHTML = '';
+  const days = ['S','M','T','W','T','F','S'];
+  const today = new Date();
+  const todayDow = today.getDay();
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(today);
+    d.setDate(today.getDate() - todayDow + i);
+    const cell = document.createElement('div');
+    cell.className = 'week-cell';
+    const dKey = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    if (STATE.entries[dKey]) cell.classList.add('done');
+    if (i === todayDow) cell.classList.add('today');
+    cell.innerHTML = `<div class="wd">${days[i]}</div><div class="wn">${d.getDate()}</div>`;
+    wg.appendChild(cell);
+  }
+
+  const entryCount = Object.keys(STATE.entries).length;
+  document.getElementById('entryCount').textContent = entryCount === 1 ? '1 entry' : `${entryCount} entries`;
+
+  // Stat cards
+  renderBodyStat('waist', 'bsWaist', 'bsWaistTrend', 'cm');
+  renderBodyStat('weight', 'bsWeight', 'bsWeightTrend', 'kg');
+
+  // Mood
+  const mLatest = getLatest('mood');
+  const mEl = document.getElementById('bsMood');
+  const mTrend = document.getElementById('bsMoodTrend');
+  if (mLatest) {
+    mEl.classList.remove('empty');
+    mEl.innerHTML = MOOD_EMOJI[mLatest.value] + ' ' + mLatest.value.charAt(0).toUpperCase() + mLatest.value.slice(1);
+    mEl.style.fontSize = '22px';
+    mTrend.textContent = fmtDate(mLatest.key).toLowerCase();
+    mTrend.className = 'bs-trend flat';
+  } else {
+    mEl.classList.add('empty');
+    mEl.innerHTML = '—';
+    mTrend.textContent = 'tap to log';
+    mTrend.className = 'bs-trend empty';
+  }
+
+  // Workouts count
+  const wcount = Object.values(STATE.exercisesDone).filter(Boolean).length;
+  document.getElementById('workoutCount').innerHTML = `${wcount}<span class="bs-unit">done</span>`;
+
+  // Charts
+  renderChart('waist', 'waistChart', 'waistMeta', 'cm');
+  renderChart('weight', 'weightChart', 'weightMeta', 'kg');
+
+  // History
+  renderHistory();
+}
+
+function renderBodyStat(field, valId, trendId, unit) {
+  const latest = getLatest(field);
+  const valEl = document.getElementById(valId);
+  const trendEl = document.getElementById(trendId);
+  if (latest) {
+    valEl.classList.remove('empty');
+    valEl.innerHTML = `${latest.value}<span class="bs-unit">${unit}</span>`;
+    const prev = getNDaysAgo(field, 7);
+    if (prev != null) {
+      const diff = +(latest.value - prev).toFixed(1);
+      if (diff < 0) { trendEl.textContent = `↓ ${Math.abs(diff)}${unit} this week`; trendEl.className = 'bs-trend'; }
+      else if (diff > 0) { trendEl.textContent = `↑ ${diff}${unit} this week`; trendEl.className = 'bs-trend up'; }
+      else { trendEl.textContent = '— same'; trendEl.className = 'bs-trend flat'; }
+    } else {
+      trendEl.textContent = `from ${fmtDate(latest.key).toLowerCase()}`;
+      trendEl.className = 'bs-trend flat';
+    }
+  } else {
+    valEl.classList.add('empty');
+    valEl.innerHTML = `— <span class="bs-unit">${unit}</span>`;
+    trendEl.textContent = 'tap to log';
+    trendEl.className = 'bs-trend empty';
+  }
+}
+
+function renderChart(field, chartId, metaId, unit) {
+  const chartEl = document.getElementById(chartId);
+  const metaEl = document.getElementById(metaId);
+  const today = new Date();
+  const dayKeys = [];
+  for (let i = 13; i >= 0; i--) {
+    const d = new Date(today);
+    d.setDate(today.getDate() - i);
+    dayKeys.push(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`);
+  }
+  const values = dayKeys.map(k => STATE.entries[k]?.[field] ?? null);
+  const dataPoints = values.filter(v => v != null);
+
+  if (dataPoints.length === 0) {
+    chartEl.innerHTML = `<div class="mc-empty">no data yet — start logging 📝</div>`;
+    metaEl.textContent = '0 entries';
+    return;
+  }
+  const min = Math.min(...dataPoints);
+  const max = Math.max(...dataPoints);
+  const range = Math.max(max - min, 0.5);
+  const lastIdx = values.length - 1 - [...values].reverse().findIndex(v => v != null);
+  metaEl.textContent = `${dataPoints.length} ${dataPoints.length === 1 ? 'entry' : 'entries'} · ${min}–${max}${unit}`;
+  chartEl.innerHTML = '';
+  values.forEach((v, i) => {
+    const bar = document.createElement('div');
+    bar.className = 'mc-bar';
+    if (v != null) {
+      bar.classList.add('has-data');
+      if (i === lastIdx) bar.classList.add('latest');
+      bar.style.height = (30 + ((v - min) / range) * 70) + '%';
+      bar.title = `${dayKeys[i]}: ${v}${unit}`;
+    } else {
+      bar.style.height = '8px';
+    }
+    chartEl.appendChild(bar);
+  });
+}
+
+function renderHistory() {
+  const container = document.getElementById('historyContainer');
+  const keys = getSortedKeys().reverse();
+  document.getElementById('historyCount').textContent = keys.length;
+  if (keys.length === 0) {
+    container.innerHTML = `<div class="history-empty"><div class="he-emoji">📓</div><div class="he-text">No entries yet. Tap "Log today's progress" to start!</div></div>`;
+    return;
+  }
+  const rows = keys.slice(0, 30).map(k => {
+    const e = STATE.entries[k];
+    const parts = [];
+    if (e.waist != null) parts.push(`<span class="hr-val">${e.waist}<span class="hr-unit">cm</span></span>`);
+    if (e.weight != null) parts.push(`<span class="hr-val">${e.weight}<span class="hr-unit">kg</span></span>`);
+    if (e.mood) parts.push(`<span class="hr-val">${MOOD_EMOJI[e.mood]}</span>`);
+    return `<div class="history-row" data-key="${k}"><div class="hr-date">${fmtDate(k)}<span class="day">${dayName(k)}</span></div><div class="hr-vals">${parts.length ? parts.join('') : '<span class="hr-val empty">empty</span>'}<button class="hr-del" data-del="${k}">×</button></div></div>`;
+  }).join('');
+  container.innerHTML = `<div class="history-list">${rows}</div>`;
+  container.querySelectorAll('.history-row').forEach(row => {
+    row.addEventListener('click', e => {
+      if (e.target.closest('.hr-del')) return;
+      openLogModal(row.dataset.key);
+    });
+  });
+  container.querySelectorAll('.hr-del').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const key = btn.dataset.del;
+      if (confirm(`Delete entry for ${fmtDate(key)}?`)) {
+        delete STATE.entries[key];
+        save(); renderProgressPage(); showToast('Deleted');
+      }
+    });
+  });
+}
+
+/* ============== LOG MODAL ============== */
+let editingKey = null;
+
+function openLogModal(key) {
+  editingKey = key || todayKey();
+  const entry = STATE.entries[editingKey] || {};
+  document.getElementById('inputWaist').value = entry.waist != null ? entry.waist : '';
+  document.getElementById('inputWeight').value = entry.weight != null ? entry.weight : '';
+  document.querySelectorAll('.mood-btn').forEach(b => b.classList.toggle('active', b.dataset.mood === entry.mood));
+  document.getElementById('logModalSub').textContent = editingKey === todayKey() ? `Today · ${new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}` : `Editing · ${fmtDate(editingKey)}`;
+  document.getElementById('logModal').classList.add('show');
+}
+
+function closeLogModal() {
+  document.getElementById('logModal').classList.remove('show');
+  editingKey = null;
+}
+
+function saveLog() {
+  if (!editingKey) editingKey = todayKey();
+  const waist = parseFloat(document.getElementById('inputWaist').value);
+  const weight = parseFloat(document.getElementById('inputWeight').value);
+  const moodBtn = document.querySelector('.mood-btn.active');
+  const mood = moodBtn ? moodBtn.dataset.mood : null;
+  if (isNaN(waist) && isNaN(weight) && !mood) { showToast('Add at least one value'); return; }
+  const entry = STATE.entries[editingKey] || {};
+  if (!isNaN(waist)) entry.waist = +waist.toFixed(1);
+  else if (document.getElementById('inputWaist').value === '') delete entry.waist;
+  if (!isNaN(weight)) entry.weight = +weight.toFixed(1);
+  else if (document.getElementById('inputWeight').value === '') delete entry.weight;
+  if (mood) entry.mood = mood;
+  if (Object.keys(entry).length === 0) delete STATE.entries[editingKey];
+  else STATE.entries[editingKey] = entry;
+  save();
+  closeLogModal();
+  renderProgressPage();
+  showToast('Saved! 🎉');
+}
+
+/* ============== CONFIRM PROGRAM MODAL ============== */
+let pendingMode = null;
+
+/* ============== FULL PLAN MODAL ============== */
+let planTab = 'plan'; // 'plan' | 'grocery'
+
+function openFullPlanModal() {
+  planTab = 'plan';
+  renderFullPlanContent();
+  document.getElementById('fullPlanModal').classList.add('show');
+}
+
+function closeFullPlanModal() {
+  document.getElementById('fullPlanModal').classList.remove('show');
+}
+
+function renderFullPlanContent() {
+  const p = PROGRAMS[STATE.mode];
+  if (!p || !p.mealPlan) return;
+  const c = document.getElementById('fullPlanContent');
+
+  const tabs = `
+    <div class="plan-tabs">
+      <button class="plan-tab ${planTab === 'plan' ? 'active' : ''}" data-tab="plan">📅 Daily plan</button>
+      <button class="plan-tab ${planTab === 'grocery' ? 'active' : ''}" data-tab="grocery">🛒 Grocery list</button>
+    </div>
+  `;
+
+  let body = '';
+  if (planTab === 'plan') {
+    // Show every day in mealPlan. If duration > mealPlan.length, label as "Week 1 / Week 2"
+    const cards = p.mealPlan.map((day, i) => {
+      const dayNum = i + 1;
+      const isCurrent = ((STATE.day - 1) % p.mealPlan.length) === i;
+      const mealsHTML = day.map(m => `
+        <div class="day-meal">
+          <div class="dm-icon">${m.icon}</div>
+          <div class="dm-info">
+            <div class="dm-time">${m.time}</div>
+            <div class="dm-name">${m.name}</div>
+            <div class="dm-detail">${m.detail}</div>
+          </div>
+        </div>
+      `).join('');
+      return `
+        <div class="day-card">
+          <div class="dc-head">
+            <div class="dc-num">Day ${dayNum}<span class="dc-day-label">${dayName(addDays(todayKey(), i - (STATE.day - 1)))}</span></div>
+            ${isCurrent ? '<div class="dc-current">Today</div>' : ''}
+          </div>
+          <div class="day-meals">${mealsHTML}</div>
+        </div>
+      `;
+    }).join('');
+
+    const weekNote = p.duration > p.mealPlan.length
+      ? `<div class="confirm-warning" style="margin-bottom: 14px;"><span>🔁</span><span>This ${p.mealPlan.length}-day plan repeats for the full ${p.duration}-day program.</span></div>`
+      : '';
+
+    body = `${weekNote}${cards}`;
+  } else {
+    // Grocery list
+    const items = (p.grocery || []).map(g => `<div class="grocery-item">${g}</div>`).join('');
+    body = `
+      <div class="grocery-list">
+        <div class="grocery-grid">${items}</div>
+        <div class="grocery-tip">
+          <span>💡</span>
+          <span>Buy fresh produce 2-3 days at a time. Freeze proteins you won't use within 3 days. Skip what you already have.</span>
+        </div>
+      </div>
+    `;
+  }
+
+  c.innerHTML = `
+    <div class="modal-title">📋 ${p.name}</div>
+    <div class="modal-sub">Full ${p.duration}-day plan · plan ahead, shop weekly</div>
+    ${tabs}
+    ${body}
+    <div class="modal-actions" style="margin-top: 14px;">
+      <button class="btn-save" id="btnFullPlanClose" style="flex: 1;">Got it</button>
+    </div>
+  `;
+
+  // Bind tab switches
+  c.querySelectorAll('.plan-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      planTab = tab.dataset.tab;
+      renderFullPlanContent();
+    });
+  });
+  document.getElementById('btnFullPlanClose').addEventListener('click', closeFullPlanModal);
+}
+
+function addDays(key, n) {
+  const [y, m, d] = key.split('-').map(Number);
+  const dt = new Date(y, m-1, d);
+  dt.setDate(dt.getDate() + n);
+  return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+}
+
+function openConfirmModal(mode) {
+  pendingMode = mode;
+  const p = PROGRAM_DETAILS[mode];
+  const switching = STATE.mode !== 'maintain' && STATE.mode !== mode;
+  const statsHTML = p.stats.map(s => `<div class="confirm-stat"><div class="cs-icon">${s.icon}</div><div class="cs-info"><div class="cs-label">${s.label}</div><div class="cs-val">${s.val}</div></div></div>`).join('');
+  const promisesHTML = `<div class="confirm-list"><div class="cl-title">🎯 What you'll get</div><ul>${p.promises.map(x => `<li>${x}</li>`).join('')}</ul></div>`;
+  const rulesHTML = p.rules ? `<div class="confirm-list"><div class="cl-title">📋 Daily rules</div><ul>${p.rules.map(x => `<li>${x}</li>`).join('')}</ul></div>` : '';
+  const warningHTML = switching ? `<div class="confirm-warning"><span>⚠️</span><span>You're on <strong>${PROGRAM_DETAILS[STATE.mode].title}</strong>. Starting this resets to Day 1.</span></div>` : '';
+
+  document.getElementById('confirmContent').innerHTML = `
+    <div class="confirm-hero" data-mode="${mode}">
+      <div class="ch-emoji">${p.emoji}</div>
+      <div class="ch-tag">${p.tag}</div>
+      <div class="ch-title">Start ${p.title}?</div>
+      <div class="ch-quote">${p.quote}</div>
+    </div>
+    <div class="confirm-stats">${statsHTML}</div>
+    ${promisesHTML}
+    ${rulesHTML}
+    ${warningHTML}
+    <div class="modal-actions">
+      <button class="btn-cancel" id="btnCancelConfirm">Not yet</button>
+      <button class="btn-start" data-mode="${mode}" id="btnStartConfirm">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        ${p.cta}
+      </button>
+    </div>`;
+  document.getElementById('btnCancelConfirm').addEventListener('click', closeConfirmModal);
+  document.getElementById('btnStartConfirm').addEventListener('click', confirmStart);
+  document.getElementById('confirmModal').classList.add('show');
+}
+
+function closeConfirmModal() {
+  document.getElementById('confirmModal').classList.remove('show');
+  pendingMode = null;
+}
+
+function confirmStart() {
+  if (!pendingMode) return;
+  const mode = pendingMode;
+  STATE.mode = mode;
+  STATE.day = 1;
+  STATE.exercisesDone = {};
+  save();
+  pickTip();
+  setHeader();
+  renderProgramPage();
+  renderTodayPage();
+  closeConfirmModal();
+  showToast(PROGRAM_DETAILS[mode].toast);
+  if (mode !== 'maintain') {
+    setTimeout(() => document.querySelector('.nav-btn[data-page="today"]').click(), 400);
+  }
+}
+
+/* ============== EVENTS ============== */
+function bindEvents() {
+  // Nav
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const page = btn.dataset.page;
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(`page-${page}`).classList.add('active');
+      if (page === 'today') renderTodayPage();
+      if (page === 'progress') renderProgressPage();
+      if (page === 'home') renderHome();
+    });
+  });
+
+  // Settings button
+  document.getElementById('btnSettings').addEventListener('click', () => {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-settings').classList.add('active');
+  });
+
+  // Tip
+  document.getElementById('btnShuffle').addEventListener('click', pickTip);
+  document.getElementById('btnDone').addEventListener('click', () => {
+    if (STATE.tipDoneToday) return;
+    STATE.tipDoneToday = true;
+    STATE.tipDoneDate = todayKey();
+    STATE.streak += 1;
+    save();
+    renderHome();
+    setHeader();
+    showToast('Streak +1! 🔥');
+  });
+
+  // Home goals
+  document.querySelectorAll('#page-home .stat[data-key]').forEach(stat => {
+    stat.addEventListener('click', () => {
+      const k = stat.dataset.key;
+      STATE.checks[k] = !STATE.checks[k];
+      save();
+      renderHome();
+    });
+  });
+
+  // Program cards
+  document.querySelectorAll('.program-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const mode = card.dataset.mode;
+      if (STATE.mode === mode) { showToast("Already in this mode 👍"); return; }
+      openConfirmModal(mode);
+    });
+  });
+
+  // Log button
+  document.getElementById('btnLog').addEventListener('click', () => openLogModal(todayKey()));
+  document.querySelectorAll('.body-stat[data-stat]').forEach(card => {
+    if (card.dataset.stat === 'workouts') return;
+    card.addEventListener('click', () => openLogModal(todayKey()));
+  });
+
+  // Log modal
+  document.getElementById('btnCancelLog').addEventListener('click', closeLogModal);
+  document.getElementById('btnSaveLog').addEventListener('click', saveLog);
+  document.getElementById('logModal').addEventListener('click', e => {
+    if (e.target.id === 'logModal') closeLogModal();
+  });
+
+  // Mood buttons
+  document.querySelectorAll('.mood-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const wasActive = btn.classList.contains('active');
+      document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('active'));
+      if (!wasActive) btn.classList.add('active');
+    });
+  });
+
+  // Confirm modal backdrop
+  document.getElementById('confirmModal').addEventListener('click', e => {
+    if (e.target.id === 'confirmModal') closeConfirmModal();
+  });
+
+  // Soon modal
+  document.getElementById('rowZepp').addEventListener('click', () => document.getElementById('soonModal').classList.add('show'));
+  document.getElementById('btnSoonClose').addEventListener('click', () => document.getElementById('soonModal').classList.remove('show'));
+  document.getElementById('soonModal').addEventListener('click', e => {
+    if (e.target.id === 'soonModal') document.getElementById('soonModal').classList.remove('show');
+  });
+
+  // Full plan modal backdrop close
+  document.getElementById('fullPlanModal').addEventListener('click', e => {
+    if (e.target.id === 'fullPlanModal') closeFullPlanModal();
+  });
+
+  // Reset
+  document.getElementById('rowReset').addEventListener('click', () => {
+    if (!confirm('Reset all data? This cannot be undone.')) return;
+    localStorage.removeItem('bodyresetwithme_v1');
+    location.reload();
+  });
+}
+
+function showToast(text) {
+  const t = document.getElementById('toast');
+  t.textContent = text;
+  t.classList.add('show');
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+init();
+</script>
+</body>
+</html>
